@@ -11,7 +11,30 @@ const { id, class: className, rule } = Astro.props
 
 <section id={id} class:list={["px-4 scroll-mt-12", className]}>
   <!-- One container width for every section of the page -->
-  <div class:list={["w-full mx-auto max-w-7xl", rule && "pt-20 border-t border-black/10 md:pt-28 dark:border-white/10"]}>
-    <slot />
+  <div class="w-full mx-auto max-w-7xl">
+    {rule && <div aria-hidden="true" class="h-px rule bg-black/10 dark:bg-white/10" />}
+    <div class:list={[rule && "pt-20 md:pt-28"]}>
+      <slot />
+    </div>
   </div>
 </section>
+
+<style>
+  @keyframes rule {
+    from {
+      scale: 0 1;
+    }
+  }
+
+  /* Drawn from the left while the line climbs the first third of the screen */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .rule {
+        transform-origin: left;
+        animation: rule linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+      }
+    }
+  }
+</style>

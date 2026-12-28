@@ -63,6 +63,30 @@ export const ui = {
     "contact.cta": "Send me an email",
     "about.photoAlt": "Adán next to his van",
     "about.outside": "Outside work",
+    "about.surf": {
+      label: "temperature",
+      aria: "Model temperature",
+      kicker: "Just for fun",
+      intro: "I'm a bit of a geek, so I mixed surfing with AI: in a language model, temperature sets how much it improvises, and here it moves the sea.",
+      states: {
+        flat: {
+          title: "Deterministic.",
+          text: "At 0 the model always picks the most likely word and gives the same answer every time. Flat sea, time to wait.",
+        },
+        good: {
+          title: "Good waves.",
+          text: "With a little randomness the model varies its answers without losing the thread. This is where the surfing is best.",
+        },
+        creative: {
+          title: "Getting creative.",
+          text: "More temperature, less predictable answers. The sea gets choppy and it is harder to stay on the board.",
+        },
+        wild: {
+          title: "Hallucinating.",
+          text: "Too much randomness and the model starts making things up. Nobody stays on their feet here.",
+        },
+      },
+    },
     "about.life": [
       { icon: "surf", label: "Surfing" },
       { icon: "van", label: "Van life" },
@@ -89,7 +113,7 @@ export const ui = {
     "about.experience": [
       {
         date: "Jan 2025 – Present",
-        title: "Engineering Manager (Technical)",
+        title: "AI Engineering Manager",
         company: "Libnova",
         summary:
           "Mentored the team in Git, SOLID and clean architecture until each person could deploy on their own. Took releases from FTP to continuous deployment, improved the platform's services and brought AI into daily work with novaspec, my framework for development with agents.",
@@ -365,6 +389,30 @@ export const ui = {
     "contact.cta": "Escríbeme un email",
     "about.photoAlt": "Adán junto a su furgoneta",
     "about.outside": "Fuera del trabajo",
+    "about.surf": {
+      label: "temperature",
+      aria: "Temperatura del modelo",
+      kicker: "Curiosidad",
+      intro: "Soy un poco friki, así que junté el surf con la IA: en un modelo de lenguaje la temperatura marca cuánto improvisa, y aquí mueve el mar.",
+      states: {
+        flat: {
+          title: "Determinista.",
+          text: "A 0 el modelo elige siempre la palabra más probable y responde lo mismo cada vez. Mar plano, toca esperar.",
+        },
+        good: {
+          title: "Buenas olas.",
+          text: "Con algo de azar el modelo varía sus respuestas sin perder el hilo. Es donde mejor se surfea.",
+        },
+        creative: {
+          title: "Se pone creativo.",
+          text: "Más temperatura, respuestas menos previsibles. El mar se pica y cuesta más seguir en la tabla.",
+        },
+        wild: {
+          title: "Alucinando.",
+          text: "Demasiado azar y el modelo empieza a inventarse cosas. Aquí no hay quien aguante de pie.",
+        },
+      },
+    },
     "about.life": [
       { icon: "surf", label: "Surf" },
       { icon: "van", label: "Vida en furgoneta" },
@@ -393,7 +441,7 @@ export const ui = {
     "about.experience": [
       {
         date: "Ene 2025 – Presente",
-        title: "Engineering Manager (Técnico)",
+        title: "AI Engineering Manager",
         company: "Libnova",
         summary:
           "Mentoricé al equipo en Git, SOLID y arquitectura limpia hasta que cada persona despliega por su cuenta. Llevé las entregas de FTP a despliegue continuo, mejoré los servicios de la plataforma y metí la IA en el día a día con novaspec, mi framework de desarrollo con agentes.",
