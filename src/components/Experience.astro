@@ -31,7 +31,7 @@ const viewBox = `0 0 100 ${weights.reduce((sum, weight) => sum + weight, 0) * 10
 <div data-journey class="relative">
   <!-- Wide screens: a winding trail. The yellow copy is drawn as the page scrolls. -->
   <svg class="absolute inset-0 hidden size-full lg:block" viewBox={viewBox} preserveAspectRatio="none" aria-hidden="true">
-    <path d={trail} class="trail stroke-black/25 dark:stroke-white/25" stroke-dasharray="2 7" />
+    <path d={trail} class="trail stroke-white/25" stroke-dasharray="2 7" />
   </svg>
   <svg
     class="absolute inset-0 hidden progress size-full lg:block"
@@ -39,12 +39,12 @@ const viewBox = `0 0 100 ${weights.reduce((sum, weight) => sum + weight, 0) * 10
     preserveAspectRatio="none"
     aria-hidden="true"
   >
-    <path d={trail} class="trail stroke-yellow-500 dark:stroke-yellow-400" />
+    <path d={trail} class="trail stroke-yellow-400" />
   </svg>
 
   <!-- Narrow screens: the same trail, straight down the left edge -->
-  <div aria-hidden="true" class="absolute top-9 bottom-9 left-[6px] border-l-2 border-dashed border-black/25 lg:hidden dark:border-white/25"></div>
-  <div aria-hidden="true" class="absolute top-9 bottom-9 left-[6px] w-0.5 bg-yellow-500 progress lg:hidden dark:bg-yellow-400"></div>
+  <div aria-hidden="true" class="absolute top-9 bottom-9 left-[6px] border-l-2 border-dashed lg:hidden border-white/25"></div>
+  <div aria-hidden="true" class="absolute top-9 bottom-9 left-[6px] w-0.5 progress lg:hidden bg-yellow-400"></div>
 
   <ol class="relative lg:grid" style={`grid-template-rows: ${rows}`}>
     {
@@ -64,19 +64,19 @@ const viewBox = `0 0 100 ${weights.reduce((sum, weight) => sum + weight, 0) * 10
               <span
                 data-stop
                 class:list={[
-                  "relative block rounded-full ring-2 ring-yellow-500 dark:ring-yellow-400",
-                  now ? "size-4 bg-yellow-400" : "size-3 bg-white dark:bg-gray-950",
+                  "relative block rounded-full ring-2 ring-yellow-400",
+                  now ? "size-4 bg-yellow-400" : "size-3 bg-gray-950",
                 ]}
               >
-                {!now && <span class="absolute inset-0 bg-yellow-500 rounded-full reached dark:bg-yellow-400" />}
+                {!now && <span class="absolute inset-0 rounded-full reached bg-yellow-400" />}
               </span>
             </span>
 
             <div class:list={[right ? "lg:col-start-3 lg:pl-8" : "lg:col-start-1 lg:pr-8 lg:text-right"]}>
-              <time class="text-sm text-gray-600 dark:text-gray-400">{date}</time>
-              <h3 class="mt-1 text-xl font-bold leading-snug text-gray-900 text-balance dark:text-white">{title}</h3>
-              <p class="font-semibold text-yellow-700 text-balance dark:text-yellow-400">{company}</p>
-              <p class="mt-2 text-gray-700 text-pretty dark:text-gray-300">{summary}</p>
+              <time class="text-sm text-gray-400">{date}</time>
+              <h3 class="mt-1 text-xl font-bold leading-snug text-balance text-white">{title}</h3>
+              <p class="font-semibold text-balance text-yellow-400">{company}</p>
+              <p class="mt-2 text-pretty text-gray-300">{summary}</p>
             </div>
           </li>
         )

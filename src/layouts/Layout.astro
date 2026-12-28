@@ -53,45 +53,34 @@ const isHome = /^\/(es\/?)?$/.test(Astro.url.pathname)
     <meta property="og:image:alt" content="Adán González, AI Engineer with 10+ years in Ruby on Rails" />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
-      // Set the theme before first paint (and after view transitions) to avoid a flash.
-      // Same default as ThemeToggle.astro.
+      // Before first paint (and after view transitions), so nothing flashes:
+      // entrances start from their hidden state only when motion is welcome
       ;(() => {
-        const applyTheme = () => {
-          const theme = localStorage.getItem("theme") ?? "dark"
-          const isDark =
-            theme === "dark" ||
-            (theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches)
-          document.documentElement.classList.toggle("dark", isDark)
-          // Entrances start from their hidden state only when motion is welcome
+        const allowMotion = () =>
           document.documentElement.classList.toggle(
             "motion",
             matchMedia("(prefers-reduced-motion: no-preference)").matches
           )
-        }
-        applyTheme()
-        document.addEventListener("astro:after-swap", applyTheme)
+        allowMotion()
+        document.addEventListener("astro:after-swap", allowMotion)
       })()
     </script>
     <ViewTransitions />
   </head>
 
-  <body class="relative text-black dark:text-white">
+  <body class="relative text-white">
     <SpeedInsights/>
     <div
-      class="absolute top-0 bottom-0 z-[-2] min-h-screen w-full bg-gray-50 dark:bg-gray-950
-      bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(217,216,255,0.5),rgba(255,255,255,0.9))]
-      dark:bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"
+      class="absolute top-0 bottom-0 z-[-2] min-h-screen w-full bg-gray-950
+      bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"
     >
     </div>
     <Header />
     <slot />
     <Footer />
     <style is:global>
+      /* The site has one look, a dark one */
       :root {
-        color-scheme: light;
-      }
-
-      :root.dark {
         color-scheme: dark;
       }
 
@@ -101,7 +90,7 @@ const isHome = /^\/(es\/?)?$/.test(Astro.url.pathname)
       }
 
       body {
-        color: rgba(17, 17, 17, 0.9);
+        color: rgba(255, 255, 255, 0.9);
         display: flex;
         flex-direction: column;
         min-height: 100vh;
@@ -112,10 +101,6 @@ const isHome = /^\/(es\/?)?$/.test(Astro.url.pathname)
         html {
           scroll-behavior: auto;
         }
-      }
-
-      .dark body {
-        color: rgba(255, 255, 255, 0.9);
       }
     </style>
   </body>

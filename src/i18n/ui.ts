@@ -1,6 +1,7 @@
+// Each language under its own name, in the order the menu shows them
 export const languages = {
-  es: "🇪🇸",
-  en: "🇺🇸",
+  es: "Español",
+  en: "English",
 };
 
 export const defaultLang = "en";
@@ -10,7 +11,6 @@ export const ui = {
     "layout.title": "Adán González | AI Engineer with 10+ years in Ruby on Rails",
     "layout.description":
       "AI Engineer with 10+ years of experience in Ruby on Rails. AI agents, backend and cloud: Rails, .NET, Python, PHP and AWS.",
-    "theme.choose": "Choose theme",
     "nav.experience": "Experience",
     "nav.projects": "Projects",
     "nav.about": "About Me",
@@ -65,26 +65,53 @@ export const ui = {
     "about.photoAlt": "Adán next to his van",
     "about.outside": "Outside work",
     "about.surf": {
-      label: "temperature",
-      aria: "Model temperature",
-      kicker: "Just for fun",
-      intro: "I'm a bit of a geek, so I mixed surfing with AI: in a language model, temperature sets how much it improvises, and here it moves the sea.",
-      states: {
-        flat: {
-          title: "Deterministic.",
-          text: "At 0 the model always picks the most likely word and gives the same answer every time. Flat sea, time to wait.",
+      title: "Curiosity and creativity",
+      lead: "I learn by building. This wave puts together two things I love, surfing and AI.",
+      intro: "An AI model is like the sea: it has power to spare, but on its own that takes you nowhere. This is what I've found it takes to surf it. Switch each one off and watch what happens to the wave.",
+      made: "Built with Three.js. There is no 3D model behind it: the wave is worked out on every frame.",
+      built: "This is how novaspec works",
+      switches: {
+        context: {
+          name: "Context",
+          text: "The agent gets only what it needs for the task, not the whole repository. Without it, the sea gets choppy.",
         },
+        spec: {
+          name: "Specification",
+          text: "The requirements are closed before any code is written (spec-driven development). Without it, the wave closes out and there is no wall left to ride.",
+        },
+        review: {
+          name: "Review",
+          text: "Another agent reviews the work, and a person decides anything doubtful. Without it, nobody prevents the fall.",
+        },
+        parallel: {
+          name: "Parallel work",
+          text: "With the rest in place, several tasks move forward at once. Without it, they go one at a time.",
+        },
+      },
+      states: {
         good: {
           title: "Good waves.",
-          text: "With a little randomness the model varies its answers without losing the thread. This is where the surfing is best.",
+          text: "Context, specification and review: several agents work at once and the result arrives clean.",
         },
-        creative: {
-          title: "Getting creative.",
-          text: "More temperature, less predictable answers. The sea gets choppy and it is harder to stay on the board.",
+        solo: {
+          title: "Good waves.",
+          text: "All in order, but the tasks go one at a time.",
+        },
+        context: {
+          title: "Choppy sea.",
+          text: "Without context, the agent fills the gaps as best it can.",
+        },
+        spec: {
+          title: "Closed-out wave.",
+          text: "Without a specification, the agent has to guess what you wanted.",
+        },
+        review: {
+          title: "Wipeouts.",
+          text: "Without review, mistakes get all the way to the end and nobody sees them.",
         },
         wild: {
           title: "Hallucinating.",
-          text: "Too much randomness and the model starts making things up. Nobody stays on their feet here.",
+          text: "With no guidance, the model makes up what it is missing.",
         },
       },
     },
@@ -335,7 +362,6 @@ export const ui = {
     "layout.title": "Adán González | AI Engineer con más de 10 años en Ruby on Rails",
     "layout.description":
       "AI Engineer con más de 10 años de experiencia en Ruby on Rails. Agentes de IA, backend y cloud: Rails, .NET, Python, PHP y AWS.",
-    "theme.choose": "Elige el tema",
     "nav.experience": "Experiencia",
     "nav.projects": "Proyectos",
     "nav.about": "Sobre mí",
@@ -392,26 +418,53 @@ export const ui = {
     "about.photoAlt": "Adán junto a su furgoneta",
     "about.outside": "Fuera del trabajo",
     "about.surf": {
-      label: "temperature",
-      aria: "Temperatura del modelo",
-      kicker: "Curiosidad",
-      intro: "Soy un poco friki, así que junté el surf con la IA: en un modelo de lenguaje la temperatura marca cuánto improvisa, y aquí mueve el mar.",
-      states: {
-        flat: {
-          title: "Determinista.",
-          text: "A 0 el modelo elige siempre la palabra más probable y responde lo mismo cada vez. Mar plano, toca esperar.",
+      title: "Curiosidad y creatividad",
+      lead: "Aprendo construyendo. Esta ola junta dos cosas que me gustan, el surf y la IA.",
+      intro: "Un modelo de IA es como el mar: le sobra fuerza, pero por sí sola no te lleva a ningún sitio. Esto es lo que he descubierto que hace falta para surfearlo. Apaga cada cosa y mira qué le pasa a la ola.",
+      made: "Hecha con Three.js. No hay ningún modelo 3D detrás: la ola se calcula en cada fotograma.",
+      built: "Así funciona novaspec",
+      switches: {
+        context: {
+          name: "Contexto",
+          text: "El agente recibe solo lo que necesita para la tarea, no todo el repositorio. Sin él, el mar se pica.",
         },
+        spec: {
+          name: "Especificación",
+          text: "Los requisitos se cierran antes de escribir código (SDD). Sin ella, la ola cierra de golpe y no queda pared que surfear.",
+        },
+        review: {
+          name: "Revisión",
+          text: "Otro agente revisa el trabajo y lo dudoso lo decide una persona. Sin ella, nadie evita la caída.",
+        },
+        parallel: {
+          name: "Paralelización",
+          text: "Con lo anterior en su sitio, varias tareas avanzan a la vez. Sin ella, van de una en una.",
+        },
+      },
+      states: {
         good: {
           title: "Buenas olas.",
-          text: "Con algo de azar el modelo varía sus respuestas sin perder el hilo. Es donde mejor se surfea.",
+          text: "Contexto, especificación y revisión: varios agentes trabajan a la vez y el resultado llega limpio.",
         },
-        creative: {
-          title: "Se pone creativo.",
-          text: "Más temperatura, respuestas menos previsibles. El mar se pica y cuesta más seguir en la tabla.",
+        solo: {
+          title: "Buenas olas.",
+          text: "Todo en orden, pero las tareas van de una en una.",
+        },
+        context: {
+          title: "Mar picado.",
+          text: "Sin contexto, el agente rellena los huecos como puede.",
+        },
+        spec: {
+          title: "Ola cerrada.",
+          text: "Sin especificación, el agente tiene que adivinar qué querías.",
+        },
+        review: {
+          title: "Caídas.",
+          text: "Sin revisión, los errores llegan hasta el final sin que nadie los vea.",
         },
         wild: {
           title: "Alucinando.",
-          text: "Demasiado azar y el modelo empieza a inventarse cosas. Aquí no hay quien aguante de pie.",
+          text: "Sin guía, el modelo se inventa lo que le falta.",
         },
       },
     },

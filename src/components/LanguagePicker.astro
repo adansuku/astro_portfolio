@@ -1,19 +1,33 @@
 ---
-import { languages } from '@/i18n/ui';
-import { getLangFromUrl, useTranslatedPath } from '@/i18n/utils';
-const lang = getLangFromUrl(Astro.url);
-const translatePath = useTranslatedPath(lang);
+import { languages } from "@/i18n/ui"
+import { getLangFromUrl, useTranslatedPath } from "@/i18n/utils"
+
+const lang = getLangFromUrl(Astro.url)
+const translatePath = useTranslatedPath(lang)
 ---
 
-<div class="flex flex-row gap-1">
+<!-- A switch with both languages: the one in use is lit, the other is a link.
+     On a phone only the link shows, to leave room for the menu. -->
+<div class="flex items-center p-0.5 ml-1 text-xs font-semibold rounded-full sm:ml-2 ring-1 ring-white/15">
   {
-    Object.entries(languages).map(([langPrefix, label]) => {     
-      if (langPrefix == lang) return <></>
-      return (
+    Object.entries(languages).map(([code, name]) =>
+      code === lang ? (
+        <span aria-current="true" class="hidden px-2 py-1 text-white rounded-full sm:block bg-white/15">
+          <span class="sr-only">{name}</span>
+          <span aria-hidden="true">{code.toUpperCase()}</span>
+        </span>
+      ) : (
         <a
-         href={translatePath("/", langPrefix)}
-         class="hover:scale-125 transition"
-         >{label}</a>)
-    })
+          href={translatePath("/", code)}
+          hreflang={code}
+          lang={code}
+          title={name}
+          aria-label={name}
+          class="px-2 py-1 text-gray-400 transition-colors rounded-full hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-500"
+        >
+          {code.toUpperCase()}
+        </a>
+      )
+    )
   }
 </div>
