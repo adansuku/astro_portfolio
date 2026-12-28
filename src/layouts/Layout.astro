@@ -62,6 +62,11 @@ const isHome = /^\/(es\/?)?$/.test(Astro.url.pathname)
             theme === "dark" ||
             (theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches)
           document.documentElement.classList.toggle("dark", isDark)
+          // Entrances start from their hidden state only when motion is welcome
+          document.documentElement.classList.toggle(
+            "motion",
+            matchMedia("(prefers-reduced-motion: no-preference)").matches
+          )
         }
         applyTheme()
         document.addEventListener("astro:after-swap", applyTheme)

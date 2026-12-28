@@ -1,0 +1,246 @@
+---
+import { getLangFromUrl, useTranslations } from "@/i18n/utils"
+
+const t = useTranslations(getLangFromUrl(Astro.url))
+const { labels, alt, caption, inputLabel, placeholder, launch, play, pause, ...text } =
+  t("factory") as unknown as Record<string, any>
+const stations: [string, string][] = Object.entries(labels)
+---
+
+<figure data-factory data-text={JSON.stringify(text)} class="invisible min-w-0">
+  <div class="relative h-[240px] sm:h-[360px] lg:h-[420px]">
+    <canvas class="absolute inset-0 size-full" role="img" aria-label={alt}></canvas>
+    <div data-overlay aria-hidden="true" class="absolute inset-0 overflow-hidden pointer-events-none">
+      {
+        stations.map(([key, label]) => (
+          <span
+            data-label={key}
+            class="absolute top-0 left-0 text-xs font-medium text-gray-700 sm:text-sm whitespace-nowrap dark:text-gray-200"
+          >
+            {label}
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- A terminal, dark in both themes: the factory's log, and a prompt to launch a task of your own -->
+  <div
+    class="mt-6 overflow-hidden font-mono text-xs text-gray-300 shadow-xl rounded-2xl bg-gray-950 ring-1 ring-black/10 sm:text-sm dark:bg-black/40 dark:ring-white/15 focus-within:ring-2 focus-within:ring-yellow-500/70 dark:focus-within:ring-yellow-400/70"
+  >
+    <div class="flex items-center gap-3 px-4 py-2.5 border-b bg-white/5 border-white/10">
+      <span aria-hidden="true" class="flex gap-1.5">
+        <span class="rounded-full size-3 bg-white/20"></span>
+        <span class="rounded-full size-3 bg-white/20"></span>
+        <span class="rounded-full size-3 bg-white/20"></span>
+      </span>
+      <span class="text-gray-400">nova-factory</span>
+      <button
+        type="button"
+        data-toggle
+        data-play={play}
+        data-pause={pause}
+        class="px-2 py-0.5 ml-auto text-gray-300 transition rounded-md ring-1 ring-white/20 hover:text-white hover:ring-white/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-400"
+      >
+        {pause}
+      </button>
+    </div>
+
+    <ol
+      data-lines
+      class="flex flex-col justify-end h-40 px-4 pt-4 pb-2 overflow-hidden leading-6 [&>li:nth-last-child(n+4)]:opacity-60 [&>li:nth-last-child(n+5)]:opacity-40"
+    >
+    </ol>
+    <p data-done role="status" class="px-4 pb-3 leading-6 text-white empty:hidden"></p>
+
+    <form class="px-4 py-3 border-t border-white/10">
+      <label for="factory-task" class="block mb-1 text-gray-500"># {inputLabel}</label>
+      <div class="flex items-center gap-3">
+        <span aria-hidden="true" class="text-yellow-400">❯</span>
+        <input
+          id="factory-task"
+          name="task"
+          maxlength="40"
+          autocomplete="off"
+          placeholder={placeholder}
+          class="flex-1 min-w-0 py-1 text-white bg-transparent border-0 placeholder:text-gray-500 focus:outline-none focus:ring-0"
+        />
+        <button
+          type="submit"
+          class="px-4 py-1.5 font-sans text-sm font-semibold text-black transition bg-yellow-400 rounded-full whitespace-nowrap hover:bg-yellow-300 active:bg-yellow-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400"
+        >
+          {launch}
+        </button>
+      </div>
+    </form>
+  </div>
+  <figcaption class="mt-3 text-xs text-gray-600 dark:text-gray-400">{caption}</figcaption>
+</figure>
+
+<script>
+  import type { LogEvent } from "@/scripts/factory"
+
+  interface Text {
+    task: string
+    quote: string
+    done: string
+    doneCta: string
+    log: Record<LogEvent, string>
+  }
+
+  let cleanup: (() => void) | undefined
+
+  async function start(root: HTMLElement) {
+    let cancelled = false
+    cleanup = () => (cancelled = true)
+
+    // Three.js is only downloaded once the text is on screen
+    const { mountFactory } = await import("@/scripts/factory")
+    if (cancelled) return
+
+    const find = <T extends HTMLElement>(selector: string) => root.querySelector<T>(selector)!
+    const canvas = find<HTMLCanvasElement>("canvas")
+    const overlay = find("[data-overlay]")
+    const lines = find("[data-lines]")
+    const done = find("[data-done]")
+    const toggle = find("[data-toggle]")
+    const input = find<HTMLInputElement>("input")
+    const text: Text = JSON.parse(root.dataset.text!)
+    const label = (name: string) => find(`[data-label=${name}]`)
+    // What the visitor types is only ever shown as plain text, on this page
+    const taskName = (task: number, name?: string) =>
+      name ? text.quote.replace("{text}", name) : text.task.replace("{n}", String(task))
+
+    // One line of the terminal: coloured pieces, and only the last five lines are kept
+    const SIGN: Record<LogEvent, string> = {
+      thread: "+",
+      planned: "›",
+      coded: "›",
+      approved: "›",
+      doubt: "!",
+      person: "✓",
+      merged: "✓",
+    }
+    const TONE: Partial<Record<LogEvent, string>> = {
+      doubt: "text-red-400",
+      person: "text-white",
+      merged: "text-yellow-400",
+    }
+    const write = (...pieces: [string, string][]) => {
+      const line = document.createElement("li")
+      line.className = "truncate motion-safe:animate-[log-in_0.2s_ease-out]"
+      for (const [content, tone] of pieces) {
+        const piece = document.createElement("span")
+        piece.className = tone
+        piece.textContent = content
+        line.append(piece, " ")
+      }
+      lines.append(line)
+      while (lines.children.length > 5) lines.firstElementChild!.remove()
+    }
+
+    let factory: ReturnType<typeof mountFactory>
+    try {
+      factory = mountFactory({
+        canvas,
+        labels: {
+          plan: label("plan"),
+          code: label("code"),
+          review: label("review"),
+          merge: label("merge"),
+          person: label("person"),
+        },
+        createTag(name) {
+          const tag = document.createElement("span")
+          tag.className =
+            "absolute top-0 left-0 px-2 py-0.5 text-xs font-semibold text-black bg-yellow-400 rounded-full whitespace-nowrap"
+          tag.textContent = name
+          overlay.append(tag)
+          return tag
+        },
+        onLog(event, task, name) {
+          write([SIGN[event], TONE[event] ?? "text-gray-500"], [taskName(task, name), "text-gray-200"], [
+            text.log[event],
+            event === "merged" ? "text-white" : "text-gray-400",
+          ])
+        },
+        onDone(name) {
+          const link = document.createElement("a")
+          link.href = "#contacto"
+          link.textContent = text.doneCta
+          link.className = "text-yellow-400 underline decoration-2 underline-offset-4"
+          done.replaceChildren(text.done.replace("{task}", taskName(0, name)) + " ", link)
+        },
+      })
+    } catch {
+      root.remove() // No WebGL: the text stands on its own
+      return
+    }
+
+    const html = document.documentElement
+    const applyTheme = () => factory.setTheme(html.classList.contains("dark"))
+    applyTheme()
+    factory.skip(11)
+    root.classList.remove("invisible")
+
+    let wanted = !matchMedia("(prefers-reduced-motion: reduce)").matches
+    let onScreen = true
+    const sync = () => {
+      toggle.textContent = (wanted ? toggle.dataset.pause : toggle.dataset.play)!
+      if (wanted && onScreen) factory.play()
+      else factory.pause()
+    }
+    sync()
+
+    const abort = new AbortController()
+    const { signal } = abort
+    toggle.addEventListener("click", () => { wanted = !wanted; sync() }, { signal })
+    find("form").addEventListener("submit", (event) => {
+      event.preventDefault()
+      const name = input.value.trim()
+      // Echo the command, as a terminal would
+      write(["❯", "text-yellow-400"], [name ? `nova-factory "${name}"` : "nova-factory", "text-white"])
+      factory.launch(name || undefined)
+      input.value = ""
+      done.replaceChildren()
+      wanted = true
+      sync()
+    }, { signal })
+    if (matchMedia("(hover: hover)").matches) {
+      addEventListener("pointermove", (event) => factory.lean((event.clientX / innerWidth) * 2 - 1), { signal, passive: true })
+    }
+
+    const theme = new MutationObserver(applyTheme)
+    theme.observe(html, { attributeFilter: ["class"] })
+    const size = new ResizeObserver(() => factory.resize())
+    size.observe(canvas.parentElement!)
+    const visible = new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; sync() })
+    visible.observe(root)
+
+    cleanup = () => {
+      abort.abort()
+      theme.disconnect()
+      size.disconnect()
+      visible.disconnect()
+      factory.dispose()
+    }
+  }
+
+  document.addEventListener("astro:page-load", () => {
+    const root = document.querySelector<HTMLElement>("[data-factory]")
+    if (root) start(root)
+  })
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.()
+    cleanup = undefined
+  })
+</script>
+
+<style is:global>
+  @keyframes log-in {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+  }
+</style>

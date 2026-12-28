@@ -1,28 +1,34 @@
 ---
-import { getLangFromUrl, useTranslations } from "../i18n/utils";
+import Stack from "@/components/Stack.astro"
+import { getLangFromUrl, useTranslations } from "../i18n/utils"
 
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-const personalImageAlt = "Adán González - Desarrollador Web Full Stack";
+interface Props {
+  heading: string
+}
+
+const t = useTranslations(getLangFromUrl(Astro.url))
 ---
 
-<article
-  class="flex flex-col items-top justify-center gap-8 text-gray-700 dark:text-gray-300 md:flex-row"
->
-  <div
-    class="[&>p]:mb-4 [&>p>strong]:text-yellow-500 dark:[&>p>strong]:text-yellow-100 [&>p>strong]:font-normal [&>p>strong]:font-mono text-pretty order-2 md:order-1"
-  >
-    <span set:html={t("about.myself")} />
+<article class="grid items-start gap-8 lg:grid-cols-[1fr_16rem] lg:gap-x-20 lg:gap-y-10">
+  <div>
+    <h2 class={Astro.props.heading}>{t("about.title")}</h2>
+    <div
+      class="mt-8 space-y-4 text-lg text-gray-700 max-w-[68ch] text-pretty dark:text-gray-300 [&_strong]:font-semibold [&_strong]:text-gray-900 dark:[&_strong]:text-white"
+      set:html={t("about.myself")}
+    />
   </div>
-
+  <!-- A small, personal photo: first on a phone, to the side on a wide screen -->
   <img
-    width="200"
-    height="200"
     src="/about.webp"
+    width="768"
+    height="826"
     loading="lazy"
     decoding="async"
-    alt={personalImageAlt}
-    class="order-1 object-cover w-64 h-full p-1 md:order-2 rotate-3 lg:p-2 lg:w-64 aspect-square rounded-2xl bg-black/20 dark:bg-yellow-500/5 ring-1 ring-black/70 dark:ring-white/20"
-    style="object-position: 50% 50%"
+    alt={t("about.photoAlt") as string}
+    class="w-40 -order-1 rounded-2xl lg:order-none lg:w-full lg:mt-2 lg:rotate-2"
   />
+  <!-- The stack runs under both, so nothing is left empty below the photo -->
+  <div class="pt-6 border-t border-black/10 lg:col-span-2 dark:border-white/10">
+    <Stack />
+  </div>
 </article>

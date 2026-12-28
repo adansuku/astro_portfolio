@@ -1,0 +1,107 @@
+---
+import Factory from "@/components/Factory.astro"
+import GitHubIcon from "@/components/icons/GitHub.astro"
+import LinkIcon from "@/components/icons/Link.astro"
+import SocialPill from "@/components/SocialPill.astro"
+import { getLangFromUrl, useTranslations } from "@/i18n/utils"
+
+const t = useTranslations(getLangFromUrl(Astro.url))
+const { lead, text, facts, open, code, docs, copy, copied } = t("novaspec") as unknown as {
+  copy: string
+  copied: string
+  open: string
+  code: string
+  docs: string
+  lead: string
+  text: string
+  facts: { value: string; label: string }[]
+}
+---
+
+<div class="grid items-start gap-12 lg:grid-cols-[6fr_7fr] lg:gap-20">
+  <div>
+    <h3 class="text-2xl font-bold leading-none tracking-tight text-yellow-700 md:text-3xl dark:text-yellow-400">novaspec</h3>
+    <p class="mt-4 text-2xl font-semibold leading-snug text-gray-800 text-balance dark:text-gray-100">{lead}</p>
+    <p class="mt-6 text-lg text-gray-700 text-pretty dark:text-gray-300">{text}</p>
+    <dl class="flex flex-wrap mt-10 gap-x-12 gap-y-6">
+      {
+        facts.map(({ value, label }) => (
+          <div class="flex flex-row-reverse items-center justify-end gap-5">
+            <dt class="text-gray-700 max-w-[26ch] text-pretty dark:text-gray-300">{label}</dt>
+            <dd class="text-4xl font-bold leading-none tracking-tight text-yellow-700 whitespace-nowrap dark:text-yellow-400">{value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="pt-8 mt-10 text-gray-700 border-t border-black/10 dark:text-gray-300 dark:border-white/10">{open}</p>
+    <div class="flex flex-wrap items-center gap-3 mt-4">
+      <button
+        type="button"
+        data-seen
+        data-copy="npx nova-spec init"
+        data-copied={copied}
+        class="inline-flex items-center gap-3 px-4 py-2 font-mono text-sm text-gray-900 transition rounded-full bg-black/5 hover:bg-black/10 dark:text-white dark:bg-white/10 dark:hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-500"
+      >
+        <code class="typed">npx nova-spec init</code>
+        <span data-copy-label aria-live="polite" class="font-sans text-xs text-gray-600 dark:text-gray-300">{copy}</span>
+      </button>
+      <SocialPill href="https://github.com/adansuku/nova-spec">
+        <GitHubIcon class="size-4" />
+        {code}
+      </SocialPill>
+      <SocialPill href="https://adansuku.github.io/nova-spec/">
+        <LinkIcon class="size-4" />
+        {docs}
+      </SocialPill>
+    </div>
+  </div>
+  <Factory />
+</div>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
+      const label = button.querySelector<HTMLElement>("[data-copy-label]")!
+      const idle = label.textContent
+      let timer: ReturnType<typeof setTimeout>
+
+      button.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy!)
+        } catch {
+          return
+        }
+        label.textContent = button.dataset.copied!
+        clearTimeout(timer)
+        timer = setTimeout(() => (label.textContent = idle), 1800)
+      })
+    })
+  })
+</script>
+
+<style>
+  /* Typed one character at a time: the command is 18 characters of a fixed-width font */
+  .typed {
+    display: inline-block;
+    width: 18ch;
+    overflow: hidden;
+    white-space: nowrap;
+    vertical-align: bottom;
+    border-right: 2px solid transparent;
+    transition: width 1s steps(18) 0.2s;
+  }
+
+  :global(html.motion) button:not(.seen) .typed {
+    width: 0;
+  }
+
+  :global(html.motion) button.seen .typed {
+    animation: caret 0.6s step-end 4;
+  }
+
+  @keyframes caret {
+    50% {
+      border-color: currentColor;
+    }
+  }
+</style>

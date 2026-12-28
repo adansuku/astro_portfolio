@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Adán González | AI Engineer con más de 10 años en Ruby on Rails</title>
+    <meta name="author" content="Adán González" />
+    <!--
+      Source of public/CV_Adan_es.pdf, the Spanish version. It says the same as the website (src/i18n/ui.ts).
+      To rebuild the PDF after a change, run from the project folder: npm run cv
+    -->
+    <style>
+      @font-face {
+        font-family: "Onest";
+        src: url("../node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2") format("woff2");
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: "Onest";
+        src: url("../node_modules/@fontsource-variable/onest/files/onest-latin-ext-wght-normal.woff2") format("woff2");
+        font-weight: 100 900;
+        unicode-range: U+0100-02AF, U+2190-21FF;
+      }
+
+      @page {
+        size: A4;
+        margin: 0;
+      }
+
+      :root {
+        --ink: #111827;
+        --text: #374151;
+        --soft: #6b7280;
+        --line: #e5e7eb;
+        --yellow: #facc15;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+      }
+
+      body {
+        font-family: "Onest", system-ui, sans-serif;
+        font-size: 8.9pt;
+        line-height: 1.45;
+        color: var(--text);
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      p,
+      ul,
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+      }
+
+      ul {
+        padding: 0;
+        list-style: none;
+      }
+
+      .page {
+        width: 210mm;
+        height: 297mm;
+        padding: 14mm 15mm 12mm;
+        overflow: hidden;
+        break-after: page;
+      }
+
+      /* Header */
+      header {
+        display: grid;
+        grid-template-columns: 27mm 1fr auto;
+        gap: 8mm;
+        align-items: center;
+      }
+
+      .photo {
+        width: 27mm;
+        height: 27mm;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 0 0 1.2mm var(--yellow);
+      }
+
+      h1 {
+        font-size: 27pt;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+      }
+
+      .role {
+        margin-top: 2.5mm;
+        font-size: 12pt;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .contact {
+        font-size: 8.6pt;
+        line-height: 1.75;
+        text-align: right;
+        color: var(--ink);
+      }
+
+      .about {
+        padding: 5mm 0;
+        margin-top: 6mm;
+        font-size: 9.6pt;
+        border-top: 0.3mm solid var(--line);
+        border-bottom: 0.3mm solid var(--line);
+      }
+
+      .page-2 {
+        padding-top: 12mm;
+      }
+
+      strong {
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      /* The three figures from the site */
+      .figures {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8mm;
+        padding: 5mm 0;
+        border-bottom: 0.3mm solid var(--line);
+      }
+
+      .figures div {
+        display: flex;
+        gap: 3.5mm;
+        align-items: center;
+      }
+
+      .figures b {
+        font-size: 21pt;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        color: #a16207;
+        white-space: nowrap;
+      }
+
+      /* Two columns */
+      .columns {
+        display: grid;
+        grid-template-columns: 50mm 1fr;
+        gap: 9mm;
+        margin-top: 6mm;
+      }
+
+      h2 {
+        margin-bottom: 3mm;
+        font-size: 11.5pt;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+      }
+
+      /* A short yellow mark under each section title */
+      h2::after {
+        display: block;
+        width: 9mm;
+        height: 0.9mm;
+        margin-top: 1.2mm;
+        content: "";
+        background: var(--yellow);
+      }
+
+      aside section + section,
+      main section + section {
+        margin-top: 6.5mm;
+      }
+
+      aside h3 {
+        font-size: 8.9pt;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      aside li + li {
+        margin-top: 2.6mm;
+      }
+
+      aside .plain li + li {
+        margin-top: 0.8mm;
+      }
+
+      .note {
+        color: var(--soft);
+      }
+
+      /* Experience */
+      .job + .job {
+        margin-top: 5mm;
+      }
+
+      .job h3 {
+        font-size: 10.6pt;
+        font-weight: 700;
+        line-height: 1.25;
+        color: var(--ink);
+      }
+
+      .where {
+        display: flex;
+        justify-content: space-between;
+        gap: 4mm;
+        margin-top: 0.6mm;
+        font-weight: 600;
+        color: #a16207;
+      }
+
+      .where span:last-child {
+        font-weight: 400;
+        color: var(--soft);
+        white-space: nowrap;
+      }
+
+      .job ul {
+        margin-top: 1.6mm;
+      }
+
+      .job li {
+        position: relative;
+        padding-left: 3.6mm;
+      }
+
+      .job li + li {
+        margin-top: 0.9mm;
+      }
+
+      .job li::before {
+        position: absolute;
+        top: 0.62em;
+        left: 0;
+        width: 1.2mm;
+        height: 1.2mm;
+        content: "";
+        background: var(--yellow);
+        border-radius: 50%;
+      }
+
+      .job > p {
+        margin-top: 1.4mm;
+      }
+
+      .tags {
+        margin-top: 2mm;
+        font-size: 8pt;
+        color: var(--soft);
+      }
+
+      .project + .project {
+        margin-top: 3.6mm;
+      }
+
+      .project h3 {
+        font-size: 9.8pt;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .project h3 span {
+        font-weight: 400;
+        color: var(--soft);
+      }
+
+      .project p {
+        margin-top: 0.6mm;
+      }
+
+      code {
+        padding: 0.3mm 1.4mm;
+        font-family: ui-monospace, Menlo, monospace;
+        font-size: 8pt;
+        color: var(--ink);
+        background: #f3f4f6;
+        border-radius: 1mm;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <img class="photo" src="../public/adan.webp" alt="" />
+        <div>
+          <h1>Adán González</h1>
+          <p class="role">AI Engineer con más de 10 años en Ruby on Rails</p>
+        </div>
+        <p class="contact">
+          <a href="mailto:adangrx@gmail.com">adangrx@gmail.com</a><br />
+          <a href="https://adan.engineer">adan.engineer</a><br />
+          <a href="https://github.com/adansuku">github.com/adansuku</a><br />
+          <a href="https://www.linkedin.com/in/adangr">linkedin.com/in/adangr</a>
+        </p>
+      </header>
+
+      <p class="about">
+        Hago productos que escalan y que otro equipo puede mantener. <strong>Ruby on Rails</strong> es mi especialidad, aunque también trabajo con C#/.NET, Python, PHP y React cuando el proyecto lo pide. Ahora estoy metido de lleno en <strong>agentes de IA, servidores MCP y RAG</strong>, y haciendo un <strong>Máster en Inteligencia Artificial</strong>: machine learning, arquitecturas de agentes y sub-agentes, orquestación de skills y cómo paralelizar el trabajo. Me encanta hacer de mentor y tengo experiencia <strong>mentorizando equipos</strong>.
+      </p>
+
+      <div class="figures">
+        <div><b>10+</b> años creando productos con Ruby on Rails</div>
+        <div><b>−81 %</b> de tiempo en un pipeline de CI/CD: de 45 a 8–9 minutos</div>
+        <div><b>20+</b> APIs REST de terceros integradas en un mismo producto</div>
+      </div>
+
+      <div class="columns">
+        <aside>
+          <section>
+            <h2>Formación</h2>
+            <ul>
+              <li>
+                <h3>Máster en Inteligencia Artificial</h3>
+                The Big School Academy / Universidad Isabel I<br />
+                <span class="note">En curso</span>
+              </li>
+              <li>
+                <h3>Grado en Ingeniería Informática</h3>
+                UNED
+              </li>
+              <li>
+                <h3>Técnico Superior – DAM</h3>
+                Educación Oficial
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>Tecnologías</h2>
+            <ul>
+              <li>
+                <h3>IA</h3>
+                Claude Code, agentes, MCP, RAG, GPT-4o, Claude, Ollama
+              </li>
+              <li>
+                <h3>Backend</h3>
+                Ruby on Rails, Sidekiq, RSpec, Hotwire, C#, .NET, Python, FastAPI, PHP
+              </li>
+              <li>
+                <h3>Frontend</h3>
+                React, React Native, Angular, Tailwind CSS
+              </li>
+              <li>
+                <h3>Cloud</h3>
+                AWS, Docker, Ansible, Terraform, Kubernetes, GitLab CI, Prometheus, Grafana
+              </li>
+              <li>
+                <h3>Datos</h3>
+                PostgreSQL, MySQL, MongoDB, Redis, OpenSearch, Elasticsearch
+              </li>
+            </ul>
+          </section>
+        </aside>
+
+        <main>
+          <section>
+            <h2>Experiencia profesional</h2>
+
+            <div class="job">
+              <h3>Engineering Manager (Técnico)</h3>
+              <p class="where"><span>Libnova</span><span>Ene 2025 – Presente</span></p>
+              <ul>
+                <li>
+                  Mentoricé al equipo en Git, SOLID y arquitectura limpia con revisiones de código, pair programming y talleres técnicos, hasta que cada persona despliega por su cuenta.
+                </li>
+                <li>
+                  Llevé las entregas de FTP a despliegue continuo y puse a todo el equipo a trabajar con la misma estrategia de ramas en Git, el mismo flujo de revisión, los mismos pipelines de CI/CD y los mismos estándares de código.
+                </li>
+                <li>
+                  Migré 11 instalaciones de on-premise a AWS con Docker, con el contenido en S3. Con Ansible, instalar, actualizar y migrar parte ahora de un único menú.
+                </li>
+                <li>
+                  Sustituí un sistema de procesamiento legacy por Forge, un procesador de jobs en segundo plano construido en .NET 10 con DDD: procesa cada objeto de principio a fin, reintenta los fallos y separa el trabajo en carriles.
+                </li>
+                <li>
+                  Metí la IA en el día a día con novaspec, mi framework de desarrollo con agentes.
+                </li>
+              </ul>
+              <p class="tags">Rails • C# / .NET • DDD • AWS • Docker • Ansible • CI/CD • Agentes de IA</p>
+            </div>
+
+            <div class="job">
+              <h3>Solutions Architect → Senior Ruby on Rails Engineer</h3>
+              <p class="where"><span>Invoke (Temporal)</span><span>2024 (dos contratos)</span></p>
+              <ul>
+                <li>
+                  Diseñé un pipeline de procesamiento de documentos que funciona en producción sobre AWS Lambda, con LLMs (GPT-4o, Claude y Ollama) y un motor de reglas de negocio propio para clasificar los documentos automáticamente.
+                </li>
+                <li>
+                  Bajé el pipeline de CI/CD de GitLab de 45 a 8–9 minutos, un 81 % menos, poniendo los stages en paralelo y reordenando los tests.
+                </li>
+                <li>
+                  Construí un proxy API para mucho tráfico con Ruby on Rails, Python, MongoDB y AWS SQS, más pipelines serverless de Lambda a S3 y a DynamoDB, con LocalStack para tener en local lo mismo que en AWS. Desarrollado y desplegado en dos semanas.
+                </li>
+              </ul>
+              <p class="tags">Ruby • AWS Lambda • Python • FastAPI • GPT-4o • Claude • Ollama • MongoDB • SQS</p>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div class="page page-2">
+      <div class="columns" style="margin-top: 0">
+        <aside>
+          <section>
+            <h2>Código abierto</h2>
+            <ul>
+              <li>
+                <h3>novaspec</h3>
+                <a href="https://github.com/adansuku/nova-spec">github.com/adansuku/nova-spec</a><br />
+                <a href="https://adansuku.github.io/nova-spec/">adansuku.github.io/nova-spec</a><br />
+                <span class="note">Licencia MIT</span>
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>Certificaciones</h2>
+            <ul class="plain">
+              <li>Azure Essentials · Microsoft</li>
+              <li>React – Become an Expert</li>
+              <li>GoRails – Behind the Scenes</li>
+            </ul>
+          </section>
+
+          <section>
+            <h2>Intereses</h2>
+            <ul class="plain">
+              <li>Surf y vida en furgoneta</li>
+              <li>Música</li>
+              <li>IA y sistemas de agentes</li>
+              <li>Desarrollo de videojuegos</li>
+              <li>Familia</li>
+            </ul>
+          </section>
+        </aside>
+
+        <main>
+          <section>
+            <div class="job">
+              <h3>Senior Ruby on Rails Engineer</h3>
+              <p class="where"><span>ClickDimensions</span><span>2021 – 2024</span></p>
+              <ul>
+                <li>
+                  Llevé la migración Rails 3 → 4 → 5 de un SaaS de marketing multi-tenant con miles de clientes, aplicando SOLID por el camino, con Microsoft como partner tecnológico.
+                </li>
+                <li>
+                  Empujé el cambio de Resque a Sidekiq y rehíce buena parte de la suite de RSpec, que pasó a tardar bastante menos.
+                </li>
+                <li>
+                  Construí una imagen Docker propia para ARM64 y MySQL 5.7, y todo el equipo pudo volver a trabajar en Apple Silicon.
+                </li>
+                <li>
+                  Trabajé en pipelines de datos, scripts de ETL y consultas complejas de PostgreSQL y MySQL con mucha carga.
+                </li>
+              </ul>
+              <p class="tags">Ruby on Rails • Docker • PostgreSQL • MySQL • Sidekiq • RSpec • SOLID • ARM64</p>
+            </div>
+
+            <div class="job">
+              <h3>Ruby on Rails Engineer</h3>
+              <p class="where"><span>Beruby España</span><span>2019 – 2021</span></p>
+              <ul>
+                <li>
+                  Llevé la migración en dos meses de una app de cashback de mucho tráfico a React Native + Expo, conectada al monolito Rails que ya existía. Se entregó a tiempo, salió a producción y sigue funcionando hoy.
+                </li>
+                <li>
+                  Integré más de 20 APIs REST de terceros (Lidl, Booking.com, AliExpress, Fnac, Groupon y más) en un mismo producto, con lo que creció el catálogo de comercios.
+                </li>
+                <li>
+                  Limpié un código legacy que costaba mantener, aplicando SOLID y DRY.
+                </li>
+              </ul>
+              <p class="tags">Ruby on Rails • React Native • Expo • APIs REST • PostgreSQL</p>
+            </div>
+
+            <div class="job">
+              <h3>Etapa anterior</h3>
+              <p class="where">
+                <span>2Bedigital, Bytefy (freelance), Fu International / Sitel</span><span>2011 – 2019</span>
+              </p>
+              <p>
+                Tiendas con Rails y Solidus, proyectos full-stack en Rails y PHP como freelance y, en mis inicios,
+                instructor técnico.
+              </p>
+            </div>
+          </section>
+
+          <section>
+            <h2>Lo que he construido</h2>
+
+            <div class="project">
+              <h3>novaspec <span>· código abierto</span></h3>
+              <p>
+                El framework que creé para llevar el trabajo del ticket a la merge request con agentes de IA, siempre bajo control humano. Guía a los agentes con requisitos cerrados, un plan con tests primero, guardrails automáticos y revisión independiente. Su comando nova-factory usa múltiples hilos para lanzar varias tareas a la vez. Todo lo dudoso queda para una persona, y ningún agente despliega. Se instala con <code>npx nova-spec init</code>
+              </p>
+            </div>
+
+            <div class="project">
+              <h3>Analítica con IA <span>· para una agencia de marketing</span></h3>
+              <p>
+                Una plataforma de analítica de marketing reescrita de Node, Express, Prisma y React a un monolito Rails 8. Reúne los datos de Google Ads, Google Analytics, Meta, Shopify y PrestaShop de cada cliente, redacta informes e insights con IA y tiene un chat que responde preguntas sobre los datos con RAG.
+              </p>
+            </div>
+
+            <div class="project">
+              <h3>Red de agua + MCP <span>· trabajo final de máster</span></h3>
+              <p>
+                Plataforma Rails para los técnicos de una red pública de agua. Importa las lecturas del SCADA y la facturación municipal, las cruza y calcula las pérdidas de agua por municipio. Le añadí un servidor MCP para consultar los datos desde Claude.
+              </p>
+            </div>
+
+            <div class="project">
+              <h3>Tienda escolar <span>· para un colegio</span></h3>
+              <p>
+                Una tienda online privada construida con nova-spec, tarea a tarea: casi 50 tareas entregadas, cada una con su especificación, sus tests y su revisión antes de fusionarse. Rails 8, Hotwire, Sidekiq y Docker.
+              </p>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>
