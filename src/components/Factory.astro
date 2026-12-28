@@ -5,6 +5,7 @@ const t = useTranslations(getLangFromUrl(Astro.url))
 const { labels, alt, caption, inputLabel, placeholder, launch, play, pause, ...text } =
   t("factory") as unknown as Record<string, any>
 const stations: [string, string][] = Object.entries(labels)
+const ends = ["ticket", "merge"]
 ---
 
 <figure data-factory data-text={JSON.stringify(text)} class="invisible min-w-0">
@@ -15,7 +16,11 @@ const stations: [string, string][] = Object.entries(labels)
         stations.map(([key, label]) => (
           <span
             data-label={key}
-            class="absolute top-0 left-0 text-xs font-medium text-gray-700 sm:text-sm whitespace-nowrap dark:text-gray-200"
+            class:list={[
+              "absolute top-0 left-0 text-xs font-medium text-gray-700 sm:text-sm whitespace-nowrap dark:text-gray-200",
+              // Where the line starts and where it ends are things, not steps: they are set apart
+              ends.includes(key) && "px-2 py-0.5 rounded-full ring-1 ring-yellow-600 dark:ring-yellow-400",
+            ]}
           >
             {label}
           </span>
@@ -120,6 +125,7 @@ const stations: [string, string][] = Object.entries(labels)
     // One line of the terminal: coloured pieces, and only the last five lines are kept
     const SIGN: Record<LogEvent, string> = {
       thread: "+",
+      ticket: "›",
       planned: "›",
       coded: "›",
       approved: "›",
@@ -150,6 +156,7 @@ const stations: [string, string][] = Object.entries(labels)
       factory = mountFactory({
         canvas,
         labels: {
+          ticket: label("ticket"),
           plan: label("plan"),
           code: label("code"),
           review: label("review"),
