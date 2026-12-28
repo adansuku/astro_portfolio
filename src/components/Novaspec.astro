@@ -20,30 +20,30 @@ const { lead, text, facts, open, code, docs, copy, copied } = t("novaspec") as u
 
 <div class="grid items-start gap-12 lg:grid-cols-[6fr_7fr] lg:gap-20">
   <div>
-    <h3 class="text-2xl font-bold leading-none tracking-tight text-yellow-700 md:text-3xl dark:text-yellow-400">novaspec</h3>
-    <p class="mt-4 text-2xl font-semibold leading-snug text-gray-800 text-balance dark:text-gray-100">{lead}</p>
-    <p class="mt-6 text-lg text-gray-700 text-pretty dark:text-gray-300">{text}</p>
+    <h3 class="text-2xl font-bold leading-none tracking-tight md:text-3xl text-yellow-400">novaspec</h3>
+    <p class="mt-4 text-2xl font-semibold leading-snug text-balance text-gray-100">{lead}</p>
+    <p class="mt-6 text-lg text-pretty text-gray-300">{text}</p>
     <dl class="flex flex-wrap mt-10 gap-x-12 gap-y-6">
       {
         facts.map(({ value, label }) => (
           <div class="flex flex-row-reverse items-center justify-end gap-5">
-            <dt class="text-gray-700 max-w-[26ch] text-pretty dark:text-gray-300">{label}</dt>
-            <dd class="text-4xl font-bold leading-none tracking-tight text-yellow-700 whitespace-nowrap dark:text-yellow-400">{value}</dd>
+            <dt class="max-w-[26ch] text-pretty text-gray-300">{label}</dt>
+            <dd class="text-4xl font-bold leading-none tracking-tight whitespace-nowrap text-yellow-400">{value}</dd>
           </div>
         ))
       }
     </dl>
-    <p class="pt-8 mt-10 text-gray-700 border-t border-black/10 dark:text-gray-300 dark:border-white/10">{open}</p>
+    <p class="pt-8 mt-10 border-t text-gray-300 border-white/10">{open}</p>
     <div class="flex flex-wrap items-center gap-3 mt-4">
       <button
         type="button"
         data-seen
         data-copy="npx nova-spec init"
         data-copied={copied}
-        class="inline-flex items-center gap-3 px-4 py-2 font-mono text-sm text-gray-900 transition rounded-full bg-black/5 hover:bg-black/10 dark:text-white dark:bg-white/10 dark:hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-500"
+        class="inline-flex items-center gap-3 px-4 py-2 font-mono text-sm transition rounded-full text-white bg-white/10 hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-500"
       >
         <code class="typed">npx nova-spec init</code>
-        <span data-copy-label aria-live="polite" class="font-sans text-xs text-gray-600 dark:text-gray-300">{copy}</span>
+        <span data-copy-label aria-live="polite" class="font-sans text-xs text-gray-300">{copy}</span>
       </button>
       <SocialPill href="https://github.com/adansuku/nova-spec">
         <GitHubIcon class="size-4" />

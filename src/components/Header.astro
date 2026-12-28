@@ -1,5 +1,4 @@
 ---
-import ThemeToggle from "./ThemeToggle.astro"
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
 import LanguagePicker from "./LanguagePicker.astro";
 
@@ -8,24 +7,31 @@ const t = useTranslations(lang);
 
 const { currentLocale } = Astro
 
-const navItems = [
+const navItems: { title: string; label: string; url: string; icon?: string }[] = [
   {
-    title: t('nav.experience'),
+    title: t('nav.experience') as string,
     label: "experiencia",
     url: currentLocale === 'es' ? '/es#experiencia' : '/#experiencia',
   },
   {
-    title: t('nav.projects'),
+    title: t('nav.projects') as string,
     label: "proyectos",
     url: currentLocale === 'es' ? '/es#proyectos' : '/#proyectos',
   },
   {
-    title: t('nav.about'),
+    // The wave: shown as an icon, it leads to the section built out of curiosity
+    title: (t("about.surf") as unknown as { title: string }).title,
+    label: "curiosidad",
+    url: currentLocale === 'es' ? '/es#curiosidad' : '/#curiosidad',
+    icon: "M3 13c1-5 5-8 10-8-2 2-2.5 4.5-1 7M2 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2",
+  },
+  {
+    title: t('nav.about') as string,
     label: "sobre-mi",
     url: currentLocale === 'es' ? '/es#sobre-mi' : '/#sobre-mi',
   },
   {
-    title: t('nav.contact'),
+    title: t('nav.contact') as string,
     label: "contacto",
     url: currentLocale === 'es' ? '/es#contacto' : '/#contacto',
   },
@@ -33,100 +39,175 @@ const navItems = [
 
 ---
 
-<header
-  class="fixed top-0 z-10 flex items-center justify-center w-full mx-auto mt-2"
->
+<header class="fixed top-0 z-10 flex items-center justify-center w-full mx-auto mt-2">
   <nav
-    class="flex items-center justify-center px-2 text-[13px] text-gray-600 rounded-full whitespace-nowrap sm:px-3 sm:text-sm dark:text-gray-200"
+    class="relative flex items-center justify-center p-1 overflow-hidden text-[13px] text-gray-300 rounded-full whitespace-nowrap sm:text-sm"
   >
-  {
-    navItems.map((link) => (
-      <a
-      class:list={[
-        "relative block px-1.5 py-2 transition sm:px-2 hover:text-yellow-500 dark:hover:text-yellow-400",
-        // On phones the CV button takes the place of this link; contact closes the page
-        link.label === "contacto" && "max-sm:hidden",
-      ]}
-      data-section={link.label}
-      href={link.url}
-      >
-      {link.title}
-      </a>
+    <!-- A soft pill that slides under the link of the section on screen, or the one the pointer is on -->
+    <span
+      data-marker
+      aria-hidden="true"
+      class="absolute left-0 w-0 transition-opacity duration-300 rounded-full opacity-0 pointer-events-none inset-y-1 bg-white/10"
+    ></span>
+    {
+      navItems.map((link) => (
+        <a
+          class:list={[
+            "relative px-1.5 py-1.5 rounded-full transition-colors sm:px-3 hover:text-white data-[active]:text-yellow-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-yellow-500",
+            // On phones the CV button takes the place of this link; contact closes the page
+            link.label === "contacto" && "max-sm:hidden",
+          ]}
+          data-section={link.label}
+          href={link.url}
+          title={link.icon && link.title}
+          aria-label={link.icon && link.title}
+        >
+          {
+            link.icon ? (
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="size-5"
+              >
+                <path d={link.icon} />
+              </svg>
+            ) : (
+              link.title
+            )
+          }
+        </a>
       ))
     }
-    <ThemeToggle />
     <LanguagePicker />
     <a
       href={t("about.link") as string}
       target="_blank"
       rel="noopener noreferrer"
-      class="px-3 py-1 my-1 ml-2 font-semibold text-black transition bg-yellow-400 rounded-full hover:bg-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-500"
+      class="relative px-3 py-1.5 ml-1.5 font-semibold text-black transition bg-yellow-400 rounded-full sm:ml-2 hover:bg-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-500"
     >
       {t("about.cv")}
     </a>
+    <!-- How far down the page you are, as a line along the foot of the menu -->
+    <span aria-hidden="true" class="absolute inset-x-0 bottom-0 h-0.5 bg-yellow-400 progress"></span>
   </nav>
 </header>
 
 <script>
-  document.addEventListener("astro:page-load", () => {
-    const sections = document.querySelectorAll("section")
-    const navItems = document.querySelectorAll("header nav a")
+  let cleanup = () => {}
 
-    const callback = (entries: any[]) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          navItems.forEach((item) => {
-            if (item.getAttribute("data-section") == entry.target.id) {
-              item.classList.add("text-yellow-500")
-            } else {
-              item.classList.remove("text-yellow-500")
-            }
-          })
-        }
-      })
+  document.addEventListener("astro:before-swap", () => cleanup())
+  document.addEventListener("astro:page-load", () => {
+    cleanup()
+    const nav = document.querySelector<HTMLElement>("header nav")
+    const marker = nav?.querySelector<HTMLElement>("[data-marker]")
+    if (!nav || !marker) return
+    const links = [...nav.querySelectorAll<HTMLElement>("a[data-section]")]
+    let current: HTMLElement | undefined
+    let hovered: HTMLElement | undefined
+
+    // The marker sits under the hovered link, else under the link of the section on screen
+    const place = () => {
+      const link = hovered ?? current
+      if (!link || !link.offsetWidth) {
+        marker.style.opacity = "0"
+        return
+      }
+      // The first time, it appears in place instead of sliding in from the edge
+      if (marker.style.opacity !== "1") marker.classList.remove("glide")
+      marker.style.width = `${link.offsetWidth}px`
+      marker.style.transform = `translateX(${link.offsetLeft}px)`
+      marker.style.opacity = "1"
+      requestAnimationFrame(() => marker.classList.add("glide"))
+    }
+    const mark = (id?: string) => {
+      current = links.find((link) => link.dataset.section === id)
+      for (const link of links) link.toggleAttribute("data-active", link === current)
+      place()
     }
 
-    const observer = new IntersectionObserver(callback, {
-      // A line just above the middle of the screen: whichever section crosses it is the current one,
-      // however tall it is
-      root: null,
-      rootMargin: "-40% 0px -55% 0px",
-      threshold: 0,
-    })
+    // A line just above the middle of the screen: whichever section crosses it is the current
+    // one, however tall it is. Above the first section, none is.
+    const sections = [...document.querySelectorAll<HTMLElement>("main section[id]")]
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) mark(entry.target.id)
+          else if (entry.target.id === current?.dataset.section) mark()
+        }
+      },
+      { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
+    )
+    sections.forEach((section) => observer.observe(section))
 
-    sections.forEach((section) => {
-      observer.observe(section)
-    })
+    const abort = new AbortController()
+    const { signal } = abort
+    for (const link of links) {
+      link.addEventListener("pointerenter", () => { hovered = link; place() }, { signal })
+      link.addEventListener("focus", () => { hovered = link; place() }, { signal })
+      link.addEventListener("blur", () => { hovered = undefined; place() }, { signal })
+    }
+    nav.addEventListener("pointerleave", () => { hovered = undefined; place() }, { signal })
+    const sized = new ResizeObserver(place)
+    sized.observe(nav)
 
-    // Cleanup function
-    document.onvisibilitychange = () => {
-      if (document.visibilityState === "hidden") {
-        observer.disconnect()
-      } else {
-        sections.forEach((section) => {
-          observer.observe(section)
-        })
-      }
+    cleanup = () => {
+      abort.abort()
+      observer.disconnect()
+      sized.disconnect()
     }
   })
 </script>
 
 <style>
   nav {
-    --nav-bg: rgb(255 255 255 / 0.85);
+    --nav-bg: rgb(31 41 55 / 0.9);
     animation: nav-shadown 1s linear both;
     animation-timeline: scroll();
     animation-range: 0 100px;
-  }
-
-  :global(.dark) nav {
-    --nav-bg: rgb(31 41 55 / 0.9);
   }
 
   @keyframes nav-shadown {
     to {
       @apply shadow-lg ring-1 backdrop-blur ring-white/10;
       background-color: var(--nav-bg);
+    }
+  }
+
+  /* The marker slides with a small overshoot */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-marker].glide {
+      transition:
+        transform 0.4s cubic-bezier(0.3, 1.35, 0.5, 1),
+        width 0.4s cubic-bezier(0.3, 1.35, 0.5, 1),
+        opacity 0.3s;
+    }
+  }
+
+  /* The line grows with the scroll, where the browser can tie an animation to it */
+  .progress {
+    display: none;
+    transform-origin: left;
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .progress {
+      display: block;
+      animation: progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+
+  @keyframes progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
     }
   }
 </style>

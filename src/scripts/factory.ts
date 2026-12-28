@@ -121,14 +121,14 @@ export function mountFactory({ canvas, labels, createTag, onLog, onDone }: Optio
   scene.add(ambient, sun)
 
   const material = {
-    belt: new MeshStandardMaterial({ roughness: 0.9, flatShading: true, side: DoubleSide }),
-    frame: new MeshStandardMaterial({ roughness: 0.6 }),
-    head: new MeshStandardMaterial({ roughness: 0.4 }),
-    paper: new MeshStandardMaterial({ roughness: 0.8 }),
+    belt: new MeshStandardMaterial({ color: 0x39435c, roughness: 0.9, flatShading: true, side: DoubleSide }),
+    frame: new MeshStandardMaterial({ color: 0x6b7693, roughness: 0.6 }),
+    head: new MeshStandardMaterial({ color: 0xe5e7eb, roughness: 0.4 }),
+    paper: new MeshStandardMaterial({ color: 0xf9fafb, roughness: 0.8 }),
     work: new MeshStandardMaterial({ color: 0xfacc15, emissive: 0xfacc15, emissiveIntensity: 0.35, roughness: 0.5 }),
     doubt: new MeshStandardMaterial({ color: 0xf87171, emissive: 0xf87171, emissiveIntensity: 0.3, roughness: 0.5 }),
     scan: new MeshBasicMaterial({ color: 0xfacc15, transparent: true, opacity: 0.35, side: DoubleSide }),
-    shadow: new ShadowMaterial({ opacity: 0.3 }),
+    shadow: new ShadowMaterial({ opacity: 0.45 }),
   }
   const geometry = {
     post: new BoxGeometry(0.12, 1.5, 0.12),
@@ -445,15 +445,6 @@ export function mountFactory({ canvas, labels, createTag, onLog, onDone }: Optio
     renderer.render(scene, camera)
   }
 
-  const setTheme = (dark: boolean) => {
-    material.belt.color.set(dark ? 0x39435c : 0xcfd3dd)
-    material.frame.color.set(dark ? 0x6b7693 : 0x8d95a8)
-    material.head.color.set(dark ? 0xe5e7eb : 0x374151)
-    material.paper.color.set(dark ? 0xf9fafb : 0xffffff)
-    material.shadow.opacity = dark ? 0.45 : 0.14
-    render()
-  }
-
   lanes.slice(0, START_LANES).forEach((lane, i) => {
     lane.open = lane.group.visible = true
     lane.nextSpawn = i * 1.4
@@ -472,7 +463,6 @@ export function mountFactory({ canvas, labels, createTag, onLog, onDone }: Optio
   fit()
   return {
     launch,
-    setTheme,
     /** Moves the simulation forward without drawing, so the first frame is already busy */
     skip(seconds: number) {
       for (let t = 0; t < seconds; t += 1 / 30) advance(1 / 30)

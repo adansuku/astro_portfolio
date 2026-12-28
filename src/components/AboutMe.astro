@@ -1,6 +1,5 @@
 ---
 import Stack from "@/components/Stack.astro"
-import Surf from "@/components/Surf.astro"
 import { getLangFromUrl, useTranslations } from "../i18n/utils"
 
 interface Props {
@@ -24,7 +23,7 @@ const ICONS = {
   <div>
     <h2 class={Astro.props.heading}>{t("about.title")}</h2>
     <div
-      class="mt-8 space-y-4 text-lg text-gray-700 max-w-[68ch] text-pretty dark:text-gray-300 [&_strong]:font-semibold [&_strong]:text-gray-900 dark:[&_strong]:text-white"
+      class="mt-8 space-y-4 text-lg max-w-[68ch] text-pretty text-gray-300 [&_strong]:font-semibold [&_strong]:text-white"
       set:html={t("about.myself")}
     />
   </div>
@@ -40,11 +39,11 @@ const ICONS = {
   />
   <!-- The personal part: what there is outside work -->
   <div class="lg:col-span-2">
-    <h3 class="text-sm text-gray-600 dark:text-gray-400">{t("about.outside")}</h3>
+    <h3 class="text-sm text-gray-400">{t("about.outside")}</h3>
     <ul data-seen class="flex flex-wrap mt-4 gap-x-10 gap-y-4">
       {
         life.map(({ icon, label }, i) => (
-          <li class="flex items-center gap-3 text-lg text-gray-900 dark:text-white">
+          <li class="flex items-center gap-3 text-lg text-white">
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
@@ -53,7 +52,7 @@ const ICONS = {
               stroke-width="1.5"
               stroke-linecap="round"
               stroke-linejoin="round"
-              class="text-yellow-700 size-7 shrink-0 dark:text-yellow-400"
+              class="size-7 shrink-0 text-yellow-400"
             >
               <path d={ICONS[icon]} pathLength="1" class="ink" style={`transition-delay: ${i * 150}ms`} />
             </svg>
@@ -63,12 +62,8 @@ const ICONS = {
       }
     </ul>
   </div>
-  <!-- Surfing and AI in one toy: the sea closes the personal part and separates it from the stack -->
-  <div class="lg:col-span-2">
-    <Surf />
-  </div>
   <!-- The stack runs under both, so nothing is left empty below the photo -->
-  <div class="lg:col-span-2 lg:-mt-6">
+  <div class="pt-6 border-t lg:col-span-2 border-white/10">
     <Stack />
   </div>
 </article>

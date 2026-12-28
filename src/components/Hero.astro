@@ -20,12 +20,12 @@ const personalImageAlt = "Adán González"
       height="96"
       alt={personalImageAlt}
     />
-    <h1 class="text-6xl font-bold tracking-tighter text-gray-800 sm:text-7xl xl:text-8xl dark:text-white">
+    <h1 class="text-6xl font-bold tracking-tighter sm:text-7xl xl:text-8xl text-white">
       {t("about.hey")}
     </h1>
-    <p class="mt-4 text-2xl font-semibold text-gray-800 text-balance md:text-3xl dark:text-white">{t("about.role")}</p>
+    <p class="mt-4 text-2xl font-semibold text-balance md:text-3xl text-white">{t("about.role")}</p>
     <p
-      class="max-w-2xl mt-6 text-xl text-gray-800 dark:[&>strong]:text-yellow-400 [&>strong]:text-yellow-700 [&>strong]:font-semibold dark:text-gray-300"
+      class="max-w-2xl mt-6 text-xl [&>strong]:text-yellow-400 [&>strong]:font-semibold text-gray-300"
       set:html={t("about.me")}
     />
     <nav class="flex flex-wrap gap-4 mt-8">

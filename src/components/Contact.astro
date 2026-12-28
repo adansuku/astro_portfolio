@@ -13,10 +13,10 @@ const t = useTranslations(getLangFromUrl(Astro.url))
   <h2 class="pb-2 font-bold leading-none tracking-tighter fill w-fit text-7xl sm:text-8xl lg:text-9xl">
     {t("contact.title")}
   </h2>
-  <p class="max-w-xl mt-8 text-xl text-gray-700 text-pretty dark:text-gray-300">{t("contact.text")}</p>
+  <p class="max-w-xl mt-8 text-xl text-pretty text-gray-300">{t("contact.text")}</p>
   <a
     href={`mailto:${email}`}
-    class="inline-block mt-8 text-2xl font-semibold underline md:text-4xl decoration-yellow-500 decoration-4 underline-offset-8 hover:text-yellow-700 dark:hover:text-yellow-400"
+    class="inline-block mt-8 text-2xl font-semibold underline md:text-4xl decoration-yellow-500 decoration-4 underline-offset-8 hover:text-yellow-400"
   >
     {t("contact.cta")}
   </a>
@@ -47,19 +47,14 @@ const t = useTranslations(getLangFromUrl(Astro.url))
   @supports (animation-timeline: view()) and (background-clip: text) {
     @media (prefers-reduced-motion: no-preference) {
       .fill {
-        --ink: rgb(17 24 39);
-        --faint: rgb(17 24 39 / 0.15);
+        --ink: rgb(255 255 255);
+        --faint: rgb(255 255 255 / 0.15);
         color: transparent;
         background: linear-gradient(90deg, var(--ink) 45%, var(--faint) 55%) 100% 0 / 220% 100%;
         background-clip: text;
         animation: fill linear both;
         animation-timeline: view();
         animation-range: entry 10% cover 38%;
-      }
-
-      :global(.dark) .fill {
-        --ink: rgb(255 255 255);
-        --faint: rgb(255 255 255 / 0.15);
       }
     }
   }
