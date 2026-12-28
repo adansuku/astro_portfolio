@@ -43,7 +43,7 @@ const navItems = [
     navItems.map((link) => (
       <a
       class="relative block px-2 py-2 transition hover:text-yellow-500 dark:hover:text-yellow-400"
-      aria-label={link.label}
+      data-section={link.label}
       href={link.url}
       >
       {link.title}
@@ -64,7 +64,7 @@ const navItems = [
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           navItems.forEach((item) => {
-            if (item.getAttribute("aria-label") == entry.target.id) {
+            if (item.getAttribute("data-section") == entry.target.id) {
               item.classList.add("text-yellow-500")
             } else {
               item.classList.remove("text-yellow-500")
@@ -99,14 +99,20 @@ const navItems = [
 
 <style>
   nav {
+    --nav-bg: rgb(255 255 255 / 0.5);
     animation: nav-shadown 1s linear both;
     animation-timeline: scroll();
     animation-range: 0 100px;
   }
 
+  :global(.dark) nav {
+    --nav-bg: rgb(31 41 55 / 0.9);
+  }
+
   @keyframes nav-shadown {
     to {
-      @apply shadow-lg ring-1 backdrop-blur dark:bg-gray-800/90 bg-white/50 ring-white/10;
+      @apply shadow-lg ring-1 backdrop-blur ring-white/10;
+      background-color: var(--nav-bg);
     }
   }
 </style>

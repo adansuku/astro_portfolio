@@ -13,6 +13,9 @@ import React from "./icons/React.astro";
 import SQS from "./icons/SQS.astro";
 import Python from "./icons/Python.astro";
 import Expo from "./icons/Expo.astro";
+import PHP from "./icons/PHP.astro";
+import DotNet from "./icons/DotNet.astro";
+import AWS from "./icons/AWS.astro";
 import { getLangFromUrl, useTranslations } from "@/i18n/utils"
 
 type tLang = (str: any) => any;
@@ -22,7 +25,6 @@ const t:tLang = useTranslations(lang);
 
 type TagType = {
   name: string;
-  class: string;
   icon: (_props: Record<string, any>) => any;
 };
 
@@ -31,68 +33,71 @@ type TagsType = {
 };
 
 const TAGS: TagsType = {
+  php: {
+    name: "PHP",
+    icon: PHP
+  },
+  dotnet: {
+    name: "C#/.NET",
+    icon: DotNet
+  },
+  aws: {
+    name: "AWS",
+    icon: AWS
+  },
   nextjs: {
     name: "Next.js",
-    class: "bg-black text-white",
     icon: NextJS
   },
   tailwindcss: {
     name: "Tailwind CSS",
-    class: "bg-white text-black",
     icon: Tailwind
   },
   rspec: {
     name: "RSpec",
-    class: "bg-white text-black",
     icon: Rspec
   },
   ruby: {
     name: "Ruby",
-    class: "bg-white text-black",
     icon: Ruby
   },
   gitlab: {
     name: "GitLab",
-    class: "bg-white text-black",
     icon: Gitlab
   },
   rails: {
     name: "Rails",
-    class: "bg-white text-black",
     icon: Rails
   },
   docker: {
     name: "Docker",
-    class: "bg-white text-black",
     icon: Docker
   },
   react: {
     name: "React",
-    class: "bg-white text-black",
     icon: React
   },
   sqs: {
     name: "SQS",
-    class: "bg-white text-black",
     icon: SQS,
   },
   python: {
     name: "Python",
-    class: "bg-white text-black",
     icon: Python
   },
   expo: {
     name: "Expo",
-    class: "bg-white text-black",
     icon: Expo
   }
 };
 
 interface ProjectType {
-  image: string;
-  imageAlt: string;
   title: string;
+  company?: string;
   description: string;
+  before: string;
+  after: string;
+  ratio?: number;
   tags: string[];
   link?: string;
   github?: string;
@@ -100,51 +105,69 @@ interface ProjectType {
 const PROJECTS:ProjectType[] = t('projects');
 ---
 
-<div class="flex flex-col gap-y-16">
+<div class="flex flex-col mt-12 gap-y-20">
   {
-    PROJECTS.map(({ title, description, tags, link, github }) => (
-  <article class="flex flex-col space-x-0 space-y-8 group md:flex-row md:space-x-8 md:space-y-0">
-  <div class="w-full">
-    <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-100">
-      {title}
-    </h3>
-    <div class="flex flex-wrap mt-2">
-      <ul class="flex flex-wrap mb-2 gap-x-2">
-        {tags.map((item) => {
-          const tag:TagType = TAGS[item];
-          if(tag) {
-            return (
-              <li>
-                <span
-                  class={`flex gap-x-2 mt-2 rounded-full text-xs ${tag.class} py-1 px-2 `}
-                >
-                  <tag.icon class="size-4" />{tag.name}
-                </span>
-              </li>
-            )
-          }
-        })}
-      </ul>
+    PROJECTS.map(({ title, company, description, before, after, ratio, tags, link, github }) => (
+      <article class="grid gap-6 md:grid-cols-5 md:gap-10">
+        <dl class="md:col-span-2 text-balance">
+          <dt class="text-sm text-gray-600 dark:text-gray-400">{t("projects.before")}</dt>
+          <dd class="text-xl leading-snug text-gray-600 dark:text-gray-400">
+            {before}
+            {ratio && <span aria-hidden="true" class="block h-2 mt-2 bg-gray-400 dark:bg-gray-600" />}
+          </dd>
+          <dt class="mt-4 text-sm text-gray-600 dark:text-gray-400">{t("projects.after")}</dt>
+          <dd
+            class:list={[
+              "font-bold leading-tight text-yellow-700 dark:text-yellow-400",
+              ratio ? "text-5xl tracking-tight" : "text-2xl",
+            ]}
+          >
+            {after}
+            {ratio && (
+              <span
+                aria-hidden="true"
+                class="block h-2 mt-3 bg-yellow-500 dark:bg-yellow-400"
+                style={`width: ${ratio * 100}%`}
+              />
+            )}
+          </dd>
+        </dl>
 
-      <div class="mt-2 text-gray-700 dark:text-gray-400">{description}</div>
-      <footer class="flex items-end justify-start mt-4 gap-x-4">
-          {github && (
-            <LinkButton href={github}>
-              <GitHub class="size-6" />
-              {t("projects.code")}
-              
-            </LinkButton>
+        <div class="md:col-span-3">
+          <h3 class="text-2xl font-bold leading-snug text-gray-800 text-balance dark:text-gray-100">
+            {title}
+          </h3>
+          {company && <p class="mt-1 text-gray-600 dark:text-gray-400">{company}</p>}
+          <p class="mt-4 text-gray-700 text-pretty dark:text-gray-300">{description}</p>
+          <ul class="flex flex-wrap gap-2 mt-5">
+            {tags.filter((item) => TAGS[item]).map((item) => {
+              const tag: TagType = TAGS[item];
+              return (
+                <li class="flex items-center px-2 py-1 text-xs text-black bg-white rounded-full gap-x-2 ring-1 ring-black/10">
+                  <span aria-hidden="true"><tag.icon class="size-4" /></span>
+                  {tag.name}
+                </li>
+              )
+            })}
+          </ul>
+          {(github || link) && (
+            <div class="flex flex-wrap gap-4 mt-6">
+              {github && (
+                <LinkButton href={github}>
+                  <GitHub class="size-6" />
+                  {t("projects.code")}
+                </LinkButton>
+              )}
+              {link && (
+                <LinkButton href={link}>
+                  <Link class="size-4" />
+                  {t("projects.preview")}
+                </LinkButton>
+              )}
+            </div>
           )}
-          {link && (
-            <LinkButton href={link}>
-              <Link class="size-4" />
-              {t("projects.preview")}
-            </LinkButton>
-          )}
-        </footer>
-    </div>
-  </div>
-</article>
+        </div>
+      </article>
     ))
   }
 </div>
