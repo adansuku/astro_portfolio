@@ -14,9 +14,8 @@ type tLang = (str: any) => any
 
 const t: tLang = useTranslations(getLangFromUrl(Astro.url))
 const heading = "text-4xl font-bold tracking-tight md:text-5xl text-balance"
-const band = "py-20 md:py-28"
-// For sections that open with a line: the space above the heading sits below that line
-const ruled = "pb-20 md:pb-28"
+// The same gap under the heading of every section
+const lead = "mb-12 md:mb-16"
 ---
 
 <Layout title={t("layout.title")} description={t("layout.description")}>
@@ -29,25 +28,25 @@ const ruled = "pb-20 md:pb-28"
       <Numbers />
     </Band>
 
-    <Band id="experiencia" class={band}>
-      <h2 class={heading}>{t("exp.title")}</h2>
+    <Band id="experiencia" section>
+      <h2 class:list={[heading, lead]}>{t("exp.title")}</h2>
       <Experience />
     </Band>
 
     <!-- What I've built: novaspec first, then every project behind one set of filters -->
-    <Band id="proyectos" class={ruled} rule>
-      <h2 class:list={[heading, "mb-12 md:mb-16"]}>{t("built.title")}</h2>
+    <Band id="proyectos" section>
+      <h2 class:list={[heading, lead]}>{t("built.title")}</h2>
       <Novaspec />
       <div class="mt-20 md:mt-24">
         <Projects />
       </div>
     </Band>
 
-    <Band id="sobre-mi" class="pb-6" rule>
+    <Band id="sobre-mi" section>
       <AboutMe heading={heading} />
     </Band>
 
-    <Band id="contacto" rule>
+    <Band id="contacto" section>
       <Contact />
     </Band>
   </main>
