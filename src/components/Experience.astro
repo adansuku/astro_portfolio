@@ -28,7 +28,7 @@ const trail = roles
 const viewBox = `0 0 100 ${weights.reduce((sum, weight) => sum + weight, 0) * 100}`
 ---
 
-<div data-journey class="relative mt-12">
+<div data-journey class="relative">
   <!-- Wide screens: a winding trail. The yellow copy is drawn as the page scrolls. -->
   <svg class="absolute inset-0 hidden size-full lg:block" viewBox={viewBox} preserveAspectRatio="none" aria-hidden="true">
     <path d={trail} class="trail stroke-black/25 dark:stroke-white/25" stroke-dasharray="2 7" />
