@@ -9,6 +9,7 @@ import ProfileCheck from "@/components/icons/ProfileCheck.astro"
 import Projects from "@/components/Projects.astro"
 import SectionContainer from "@/components/SectionContainer.astro"
 import Hero from "@/components/Hero.astro"
+import Stack from "@/components/Stack.astro"
 import { getLangFromUrl, useTranslations } from "@/i18n/utils"
 
 type tLang = (str: any) => any;
@@ -26,6 +27,13 @@ const t:tLang = useTranslations(lang);
       <Hero />
     </SectionContainer>
     <div class="space-y-24">
+    <SectionContainer id="stack">
+      <h2 class="text-3xl font-semibold text-black/80 dark:text-white">
+        {t('stack.title')}
+      </h2>
+      <Stack />
+    </SectionContainer>
+
     <SectionContainer id="experiencia">
       <h2
         class="flex items-center mb-6 text-3xl font-semibold gap-x-3 text-black/80 dark:text-white"

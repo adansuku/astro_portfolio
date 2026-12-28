@@ -7,9 +7,9 @@ export const defaultLang = "en";
 
 export const ui = {
   en: {
-    "layout.title": "Adán González | Senior Ruby on Rails Engineer",
+    "layout.title": "Adán González | AI Engineer with 10+ years in Ruby on Rails",
     "layout.description":
-      "Senior Ruby on Rails engineer with 10+ years of experience building scalable, maintainable products. Experience, projects and contact.",
+      "AI Engineer with 10+ years in Ruby on Rails. Creator of novaspec, a framework for developing with AI agents. Also .NET, Python, PHP and AWS.",
     "theme.choose": "Choose theme",
     "nav.experience": "Experience",
     "nav.projects": "Projects",
@@ -17,14 +17,15 @@ export const ui = {
     "nav.contact": "Contact",
     "nav.email": "adangrx@gmail.com",
     "about.title": "About Me",
+    "about.role": "AI Engineer with 10+ years in Ruby on Rails",
     "about.me":
-      "Senior Ruby on Rails engineer with <strong>10+ years of experience</strong> building scalable, maintainable products. Currently completing a <strong>Master's in Artificial Intelligence</strong>.",
+      "I created <strong>novaspec</strong>, the framework Libnova uses to take work from ticket to merge request with AI agents, always under human control. Today 60% of the company uses it. Its <strong>nova-factory</strong> command runs several tasks at once. My foundation is building products with <strong>Ruby on Rails</strong>, and I also work with C#/.NET, Python, PHP and React, depending on what the project needs.",
     "about.hey": "Hey, I'm Adán",
     "about.contact": "Contact me",
     "about.linkedin": "Linkedin",
     "about.myself": `
         <p>
-        Senior Ruby on Rails engineer with <strong>10+ years of experience</strong> building scalable, maintainable products.
+        AI Engineer with <strong>10+ years of experience in Ruby on Rails</strong>, building scalable, maintainable products.
         </p>
         <br>
         <p>
@@ -36,7 +37,7 @@ export const ui = {
         </p>
         <br>
         <p>
-        As a developer, I have worked with a wide range of technologies, including <strong>Rails, React, React Native, FastAPI, MongoDB, MySQL, PostgreSQL, Docker, Kubernetes, Ansible, Terraform, Redis, and AWS (EC2, Lambda, S3, SQS, DynamoDB)</strong>, among others.
+        Ruby on Rails is where I have the most depth, and what it taught me goes with me to any stack: clean architecture, testing and code that others can maintain. That is how I have moved between <strong>Rails monoliths, .NET, Python, PHP, React Native and AWS</strong> depending on what each project needed.
         </p>
         <br>
         <p>
@@ -48,7 +49,7 @@ export const ui = {
         title: "Engineering Manager (Technical)",
         company: "Libnova",
         description:
-          "<p>Dockerized the entire legacy platform from scratch and orchestrated production deployments across all clients, each running highly customized environments, achieving consistent rollouts at scale for the first time in the company's history.</p><br><p>Designed and owned the cloud-native infrastructure stack: Docker, Kubernetes, Ansible, and Terraform; delivered measurable improvements in platform stability, scalability, and release confidence.</p><br><p>Standardized engineering practices across the team: Git branching strategy, PR review workflows, CI/CD pipelines, and coding standards, reducing integration friction and onboarding time for new engineers.</p><br><p>Mentored a team of junior engineers through structured code reviews, pair-programming, and technical workshops, noticeably accelerating individual growth and team velocity.</p>",
+          "<p>Created novaspec, an internal framework for development with AI agents. Its nova-factory command runs several tasks at once, autonomously.</p><br><p>Moved 11 installations to AWS with Docker and automated their deployments with Ansible; three of them alone held about 14 TB.</p><br><p>Designed and built a .NET 10 service to replace a legacy content-processing system.</p><br><p>Modernized the search engine, database and language runtime of a platform in production.</p><br><p>Introduced version control, code review and CI/CD, and mentored junior engineers.</p>",
         link: "",
       },
       {
@@ -103,33 +104,64 @@ export const ui = {
         description: "",
       },
     ],
+    "stack.title": "AI on a solid backend foundation",
+    "stack.core": [
+      { name: "AI engineering", text: "Agents and spec-driven development with novaspec, Claude Code, and LLMs (GPT-4o, Claude, Ollama) in a production document pipeline." },
+      { name: "Ruby on Rails", text: "10+ years of depth: monoliths, APIs, version upgrades, Sidekiq, RSpec and Hotwire." },
+    ],
+    "stack.groups": [
+      { name: "Other backend", items: "C#, .NET, Python, FastAPI, PHP" },
+      { name: "Frontend", items: "React, React Native, Angular, Tailwind CSS" },
+      { name: "Cloud and infrastructure", items: "AWS, Docker, Ansible, Terraform, Kubernetes, GitLab CI, Prometheus, Grafana" },
+      { name: "Data and search", items: "PostgreSQL, MySQL, MongoDB, Redis, OpenSearch, Elasticsearch" },
+    ],
     "exp.title": "My Experience as a Software Engineer",
     "projects.title": "My Projects and Key Contributions",
     "projects.preview": "Preview",
     "projects.code": "Code",
     "projects.before": "Before",
+    "projects.agents": "AI agents",
     "projects.after": "After",
     projects: [
       {
-        title: "Building an engineering culture at Libnova",
+        title: "novaspec: AI agents from ticket to merge request",
         description:
-          "At Libnova, I introduced version control, code review and CI/CD. I taught SOLID principles, DDD and clean architecture patterns, and brought in Docker, message queues (SQS, RabbitMQ) and AI-assisted workflows. I mentored engineers as they learned to write cleaner code, containerize services and own their deployment pipelines. It has been one of the most rewarding challenges of my career.",
+          "novaspec guides AI agents through closed requirements, test-first planning, automated guardrails and independent review. Its nova-factory command uses multiple threads to launch several tasks at once: in each one, an agent plans, another codes, another reviews and another merges into the development branch. Anything uncertain is left to a person, and no agent deploys. Today 60% of the company uses novaspec, with a company-wide rollout planned.",
         link: "",
-        github: "",
         company: "Libnova",
-        before: "A legacy platform",
-        after: "Docker, code review and CI/CD",
-        tags: ["php", "dotnet", "python", "docker", "aws"],
+        before: "One ticket at a time",
+        after: "2 or 3 tickets in parallel",
+        tags: ["agents"],
       },
       {
-        title: "An OCR in Rails — here's how I did it",
+        title: "Upgrading a multi-tenant SaaS from Rails 3 to Rails 5",
         description:
-          "Inspired by the need to optimize document scanning and analysis, I developed an application in Ruby on Rails integrated with Tesseract OCR. This tool not only manages the upload of documents using Active Storage, but also extracts text from images, turning a complex task into an efficient solution. By using Tailwind CSS for frontend styling, the application allows for seamless file handling and advanced OCR capabilities, improving productivity through automation.",
+          "At ClickDimensions, I led the Rails 3 → 4 → 5 migration of a marketing platform serving thousands of customers, applying SOLID principles throughout. I also drove the move from Resque to Sidekiq and refactored the RSpec suite in depth, which significantly reduced its execution time.",
         link: "",
-        github: "",
-        before: "Scanned images",
-        after: "Extracted text",
-        tags: ["rails", "rspec", "ruby", "tailwindcss"],
+        company: "ClickDimensions",
+        before: "Rails 3 and Resque",
+        after: "Rails 5 and Sidekiq",
+        tags: ["rails", "ruby", "rspec"],
+      },
+      {
+        title: "Forge: replacing a legacy processing system",
+        description:
+          "The previous system worked through its queue by task type, so an item could wait for everything else to finish. Forge processes each object end to end, retries failures, supports multiple instances and splits work into lanes so a long queue doesn’t block the rest. Built in .NET 10 with DDD.",
+        link: "",
+        company: "Libnova",
+        before: "One queue, sorted by task type",
+        after: "Each object, end to end",
+        tags: ["dotnet", "ddd"],
+      },
+      {
+        title: "From on-premise to AWS, with automated deployments",
+        description:
+          "I migrated 11 installations to AWS with Docker, with content stored in S3. The hardest problem was mounting S3 as a file system inside containers: after a restart, uploaded files became invisible because of how mounts were propagated. With Ansible, installing, upgrading and migrating now start from a single menu, which also works on customer servers and in air-gapped environments.",
+        link: "",
+        company: "Libnova",
+        before: "On-premise",
+        after: "11 installations on AWS",
+        tags: ["aws", "docker", "ansible"],
       },
       {
         title: "Improvements in GitLab's CI/CD Pipelines",
@@ -145,14 +177,14 @@ export const ui = {
         tags: ["gitlab", "rspec", "ruby", "docker", "sqs"],
       },
       {
-        title: "Dockerization of a Ruby on Rails Application for ARM64 Architectures and MySQL 5.7",
+        title: "Creation of an API Proxy in Python, Rails, and AWS SQS",
         description:
-          "Solved a critical cross-platform compatibility issue by building a custom Docker image for ARM64/MySQL 5.7, unblocking the entire engineering team on Apple Silicon. After exhaustive testing and adjustments, we successfully dockerized both the Ruby on Rails application and the MySQL 5.7 database for ARM64 architectures, using service emulation.",
+          "Built a high-throughput API proxy combining Ruby on Rails, Python, MongoDB, and AWS SQS, plus serverless pipelines connecting Lambda → S3 → DynamoDB with LocalStack for full local development parity. Within a two-week period, we managed to develop and deploy the solution.",
         link: "",
-        company: "ClickDimensions",
-        before: "MySQL 5.7 blocked on Apple Silicon",
-        after: "A custom ARM64 image",
-        tags: ["docker", "rails", "ruby", "rspec"],
+        company: "Invoke",
+        before: "Development starts",
+        after: "Deployed within two weeks",
+        tags: ["python", "rails", "sqs", "ruby", "docker"],
       },
       {
         title: "Migration of an Application to React Native and Rails",
@@ -165,14 +197,24 @@ export const ui = {
         tags: ["react", "rails", "expo", "ruby"],
       },
       {
-        title: "Creation of an API Proxy in Python, Rails, and AWS SQS",
+        title: "An OCR in Rails — here's how I did it",
         description:
-          "Built a high-throughput API proxy combining Ruby on Rails, Python, MongoDB, and AWS SQS, plus serverless pipelines connecting Lambda → S3 → DynamoDB with LocalStack for full local development parity. Within a two-week period, we managed to develop and deploy the solution.",
+          "Inspired by the need to optimize document scanning and analysis, I developed an application in Ruby on Rails integrated with Tesseract OCR. This tool not only manages the upload of documents using Active Storage, but also extracts text from images, turning a complex task into an efficient solution. By using Tailwind CSS for frontend styling, the application allows for seamless file handling and advanced OCR capabilities, improving productivity through automation.",
         link: "",
-        company: "Invoke",
-        before: "Development starts",
-        after: "Deployed within two weeks",
-        tags: ["python", "rails", "sqs", "ruby", "docker"],
+        github: "",
+        before: "Scanned images",
+        after: "Extracted text",
+        tags: ["rails", "rspec", "ruby", "tailwindcss"],
+      },
+      {
+        title: "Dockerization of a Ruby on Rails Application for ARM64 Architectures and MySQL 5.7",
+        description:
+          "Solved a critical cross-platform compatibility issue by building a custom Docker image for ARM64/MySQL 5.7, unblocking the entire engineering team on Apple Silicon. After exhaustive testing and adjustments, we successfully dockerized both the Ruby on Rails application and the MySQL 5.7 database for ARM64 architectures, using service emulation.",
+        link: "",
+        company: "ClickDimensions",
+        before: "MySQL 5.7 blocked on Apple Silicon",
+        after: "A custom ARM64 image",
+        tags: ["docker", "rails", "ruby", "rspec"],
       },
     ],
     view_more: "View more",
@@ -182,9 +224,9 @@ export const ui = {
       "<p>I am particularly excited about opportunities where strong software engineering foundations meet AI-driven development practices. I am looking for a place where I can settle my foundations, learn and grow as an engineer.</p><br><p>I am committed to finding a company that values long-term growth, provides me with professional development opportunities and allows me to contribute meaningfully to the success of its projects.</p>",
   },
   es: {
-    "layout.title": "Adán González | Ingeniero Senior de Ruby on Rails",
+    "layout.title": "Adán González | AI Engineer con más de 10 años en Ruby on Rails",
     "layout.description":
-      "Ingeniero Senior de Ruby on Rails con más de 10 años de experiencia construyendo productos escalables y mantenibles. Experiencia, proyectos y contacto.",
+      "AI Engineer con más de 10 años en Ruby on Rails. Creador de novaspec, un framework para desarrollar con agentes de IA. También .NET, Python, PHP y AWS.",
     "theme.choose": "Elige el tema",
     "nav.experience": "Experiencia",
     "nav.projects": "Proyectos",
@@ -194,8 +236,9 @@ export const ui = {
     "about.title": "Sobre mí",
     "about.find":
       "<p>Me entusiasman especialmente las oportunidades donde una sólida base de ingeniería de software se encuentra con prácticas de desarrollo impulsadas por IA. Busco un lugar donde asentar mis bases, aprender y crecer como ingeniero.</p><br><p>Estoy comprometido con encontrar una empresa que valore el crecimiento a largo plazo, me brinde oportunidades de desarrollo profesional y me permita contribuir de manera significativa al éxito de sus proyectos.</p>",
+    "about.role": "AI Engineer con más de 10 años en Ruby on Rails",
     "about.me":
-      "Ingeniero Senior de Ruby on Rails con <strong>más de 10 años de experiencia</strong> construyendo productos escalables y mantenibles. Actualmente cursando un <strong>Máster en Inteligencia Artificial</strong>.",
+      "Creé <strong>novaspec</strong>, el framework con el que Libnova lleva el trabajo del ticket a la merge request con agentes de IA, siempre bajo control humano. Hoy lo usa el 60 % de la empresa. Su comando <strong>nova-factory</strong> lanza varias tareas a la vez. Mi base es crear productos con <strong>Ruby on Rails</strong>, y también trabajo con C#/.NET, Python, PHP y React, según lo que pida el proyecto.",
     "about.hey": "Hey, soy Adán",
     "about.contact": "Contacta conmigo",
     "about.linkedin": "Linkedin",
@@ -203,7 +246,7 @@ export const ui = {
     "about.cv": "CV",
     "about.myself": `
         <p>
-        Ingeniero Senior de Ruby on Rails con <strong>más de 10 años de experiencia</strong> construyendo productos escalables y mantenibles.
+        AI Engineer con <strong>más de 10 años de experiencia en Ruby on Rails</strong>, construyendo productos escalables y mantenibles.
         </p>
         <br>
         <p>
@@ -215,7 +258,7 @@ export const ui = {
         </p>
         <br>
         <p>
-        Como desarrollador, he trabajado con una amplia gama de tecnologías, incluyendo <strong>Rails, React, React Native, FastAPI, MongoDB, MySQL, PostgreSQL, Docker, Kubernetes, Ansible, Terraform, Redis, y AWS (EC2, Lambda, S3, SQS, DynamoDB)</strong>, entre otras.
+        Ruby on Rails es donde tengo más profundidad, y lo que me ha enseñado me sirve en cualquier stack: arquitectura limpia, tests y código que otros puedan mantener. Así me he movido entre <strong>monolitos Rails, .NET, Python, PHP, React Native y AWS</strong> según lo que necesitaba cada proyecto.
         </p>
         <br>
         <p>
@@ -227,7 +270,7 @@ export const ui = {
         title: "Engineering Manager (Técnico)",
         company: "Libnova",
         description:
-          "<p>Dockericé toda la plataforma legacy desde cero y orquesté los despliegues en producción en todos los clientes, cada uno con entornos altamente personalizados, logrando rollouts consistentes a escala por primera vez en la historia de la empresa.</p><br><p>Diseñé y lideré el stack de infraestructura cloud-native: Docker, Kubernetes, Ansible y Terraform; entregando mejoras medibles en estabilidad de plataforma, escalabilidad y confianza en los releases.</p><br><p>Estandaricé las prácticas de ingeniería en todo el equipo: estrategia de branching en Git, flujos de revisión de PRs, pipelines CI/CD y estándares de código, reduciendo la fricción en integraciones y el tiempo de onboarding para nuevos ingenieros.</p><br><p>Mentoricé a un equipo de ingenieros junior mediante code reviews estructurados, pair-programming y workshops técnicos, acelerando notablemente el crecimiento individual y la velocidad del equipo.</p>",
+          "<p>Creé novaspec, un framework interno de desarrollo con agentes de IA. Su comando nova-factory ejecuta varias tareas a la vez de forma autónoma.</p><br><p>Llevé a AWS 11 instalaciones con Docker y automaticé sus despliegues con Ansible; solo tres de ellas sumaban unos 14 TB.</p><br><p>Diseñé y construí un servicio en .NET 10 para sustituir un sistema legacy de procesamiento de contenido.</p><br><p>Modernicé el buscador, la base de datos y el lenguaje de una plataforma en producción.</p><br><p>Implanté control de versiones, revisión de código y CI/CD, y mentoricé a perfiles junior.</p>",
         link: "",
       },
       {
@@ -280,33 +323,64 @@ export const ui = {
         description: "",
       },
     ],
+    "stack.title": "IA sobre una base sólida de backend",
+    "stack.core": [
+      { name: "Ingeniería de IA", text: "Agentes y desarrollo guiado por especificaciones con novaspec, Claude Code, y LLMs (GPT-4o, Claude, Ollama) en un pipeline de documentos en producción." },
+      { name: "Ruby on Rails", text: "Más de 10 años de profundidad: monolitos, APIs, migraciones de versión, Sidekiq, RSpec y Hotwire." },
+    ],
+    "stack.groups": [
+      { name: "Otros backend", items: "C#, .NET, Python, FastAPI, PHP" },
+      { name: "Frontend", items: "React, React Native, Angular, Tailwind CSS" },
+      { name: "Cloud e infraestructura", items: "AWS, Docker, Ansible, Terraform, Kubernetes, GitLab CI, Prometheus, Grafana" },
+      { name: "Datos y búsqueda", items: "PostgreSQL, MySQL, MongoDB, Redis, OpenSearch, Elasticsearch" },
+    ],
     "exp.title": "Mi Experiencia como Ingeniero de Software",
     "projects.title": "Mis proyectos y algunas aportaciones",
     "projects.preview": "Preview",
     "projects.code": "Code",
     "projects.before": "Antes",
+    "projects.agents": "Agentes de IA",
     "projects.after": "Después",
     projects: [
       {
-        title: "Construyendo una cultura de ingeniería en Libnova",
+        title: "novaspec: agentes de IA del ticket a la merge request",
         description:
-          "En Libnova, implanté control de versiones, revisión de código y CI/CD. Enseñé principios SOLID, DDD y patrones de arquitectura limpia, e incorporé Docker, colas de mensajes (SQS, RabbitMQ) y flujos de trabajo asistidos por IA. Mentoricé a los ingenieros mientras aprendían a escribir código más limpio, containerizar servicios y hacerse cargo de sus pipelines de despliegue. Ha sido uno de los retos más gratificantes de mi carrera.",
+          "novaspec guía a los agentes de IA con requisitos cerrados, un plan con tests primero, guardrails automáticos y revisión independiente. Su comando nova-factory usa múltiples hilos para lanzar varias tareas a la vez: en cada una, un agente planifica, otro programa, otro revisa y otro fusiona en la rama de desarrollo. Todo lo dudoso queda para una persona, y ningún agente despliega. Hoy usa novaspec el 60 % de la empresa, con previsión de llegar a toda.",
         link: "",
-        github: "",
         company: "Libnova",
-        before: "Una plataforma legacy",
-        after: "Docker, revisión de código y CI/CD",
-        tags: ["php", "dotnet", "python", "docker", "aws"],
+        before: "Un ticket a la vez",
+        after: "2 o 3 tickets en paralelo",
+        tags: ["agents"],
       },
       {
-        title: "Un OCR en Rails, pues así lo hice",
+        title: "Migración de un SaaS multi-tenant de Rails 3 a Rails 5",
         description:
-          "Inspirado por la necesidad de optimizar el escaneo y análisis de documentos, desarrollé una aplicación en Ruby on Rails integrada con Tesseract OCR. Esta herramienta no solo gestiona la carga de documentos utilizando Active Storage, sino que también extrae texto de imágenes, convirtiendo una tarea compleja en una solución eficiente. Utilizando Tailwind CSS para el estilo del frontend, la aplicación permite un manejo fluido de archivos y capacidades avanzadas de OCR, mejorando la productividad a través de la automatización.",
+          "En ClickDimensions, lideré la migración Rails 3 → 4 → 5 de una plataforma de marketing con miles de clientes, aplicando principios SOLID en todo el proceso. También impulsé el paso de Resque a Sidekiq y refactoricé a fondo la suite de RSpec, lo que redujo significativamente su tiempo de ejecución.",
         link: "",
-        github: "",
-        before: "Imágenes escaneadas",
-        after: "Texto extraído",
-        tags: ["rails", "rspec", "ruby", "tailwindcss"],
+        company: "ClickDimensions",
+        before: "Rails 3 y Resque",
+        after: "Rails 5 y Sidekiq",
+        tags: ["rails", "ruby", "rspec"],
+      },
+      {
+        title: "Forge: sustituir un sistema de procesamiento legacy",
+        description:
+          "El sistema anterior procesaba la cola por tipo de tarea, así que un contenido podía esperar a que terminara todo lo demás. Forge procesa cada objeto de principio a fin, reintenta los fallos, admite varias instancias y separa el trabajo en carriles para que una cola larga no bloquee al resto. Construido en .NET 10 con DDD.",
+        link: "",
+        company: "Libnova",
+        before: "Una cola por tipo de tarea",
+        after: "Cada objeto, de principio a fin",
+        tags: ["dotnet", "ddd"],
+      },
+      {
+        title: "De on-premise a AWS, con despliegues automatizados",
+        description:
+          "Migré 11 instalaciones a AWS con Docker, con el contenido en S3. El mayor reto fue montar S3 como sistema de ficheros dentro de contenedores: tras un reinicio, los ficheros subidos dejaban de verse por cómo se propagaban los montajes. Con Ansible, instalar, actualizar y migrar parte ahora de un único menú, que también funciona en servidores de cliente y en entornos sin conexión a internet.",
+        link: "",
+        company: "Libnova",
+        before: "On-premise",
+        after: "11 instalaciones en AWS",
+        tags: ["aws", "docker", "ansible"],
       },
       {
         title: "Mejoras en los pipelines de CI/CD de GitLab",
@@ -322,14 +396,14 @@ export const ui = {
         tags: ["gitlab", "rspec", "ruby", "docker", "sqs"],
       },
       {
-        title: "Dockerización de una aplicación Ruby on Rails para arquitecturas ARM64 y MySQL 5.7",
+        title: "Creación de un API Proxy en Python, Rails y AWS SQS",
         description:
-          "Resolví un problema crítico de compatibilidad cross-platform construyendo una imagen Docker personalizada para ARM64/MySQL 5.7, desbloqueando a todo el equipo de ingeniería en Apple Silicon. Tras exhaustivas pruebas y ajustes, conseguimos dockerizar con éxito tanto la aplicación Ruby on Rails como la base de datos MySQL 5.7 para arquitecturas ARM64.",
+          "Construí un proxy API de alto rendimiento combinando Ruby on Rails, Python, MongoDB y AWS SQS, más pipelines serverless conectando Lambda → S3 → DynamoDB con LocalStack para paridad completa en desarrollo local. En un período de dos semanas, logramos desarrollar y desplegar la solución.",
         link: "",
-        company: "ClickDimensions",
-        before: "MySQL 5.7 bloqueado en Apple Silicon",
-        after: "Una imagen ARM64 propia",
-        tags: ["docker", "rails", "ruby", "rspec"],
+        company: "Invoke",
+        before: "Empieza el desarrollo",
+        after: "Desplegado en dos semanas",
+        tags: ["python", "rails", "sqs", "ruby", "docker"],
       },
       {
         title: "Migración de una aplicación a React Native y Rails",
@@ -342,14 +416,24 @@ export const ui = {
         tags: ["react", "rails", "expo", "ruby"],
       },
       {
-        title: "Creación de un API Proxy en Python, Rails y AWS SQS",
+        title: "Un OCR en Rails, pues así lo hice",
         description:
-          "Construí un proxy API de alto rendimiento combinando Ruby on Rails, Python, MongoDB y AWS SQS, más pipelines serverless conectando Lambda → S3 → DynamoDB con LocalStack para paridad completa en desarrollo local. En un período de dos semanas, logramos desarrollar y desplegar la solución.",
+          "Inspirado por la necesidad de optimizar el escaneo y análisis de documentos, desarrollé una aplicación en Ruby on Rails integrada con Tesseract OCR. Esta herramienta no solo gestiona la carga de documentos utilizando Active Storage, sino que también extrae texto de imágenes, convirtiendo una tarea compleja en una solución eficiente. Utilizando Tailwind CSS para el estilo del frontend, la aplicación permite un manejo fluido de archivos y capacidades avanzadas de OCR, mejorando la productividad a través de la automatización.",
         link: "",
-        company: "Invoke",
-        before: "Empieza el desarrollo",
-        after: "Desplegado en dos semanas",
-        tags: ["python", "rails", "sqs", "ruby", "docker"],
+        github: "",
+        before: "Imágenes escaneadas",
+        after: "Texto extraído",
+        tags: ["rails", "rspec", "ruby", "tailwindcss"],
+      },
+      {
+        title: "Dockerización de una aplicación Ruby on Rails para arquitecturas ARM64 y MySQL 5.7",
+        description:
+          "Resolví un problema crítico de compatibilidad cross-platform construyendo una imagen Docker personalizada para ARM64/MySQL 5.7, desbloqueando a todo el equipo de ingeniería en Apple Silicon. Tras exhaustivas pruebas y ajustes, conseguimos dockerizar con éxito tanto la aplicación Ruby on Rails como la base de datos MySQL 5.7 para arquitecturas ARM64.",
+        link: "",
+        company: "ClickDimensions",
+        before: "MySQL 5.7 bloqueado en Apple Silicon",
+        after: "Una imagen ARM64 propia",
+        tags: ["docker", "rails", "ruby", "rspec"],
       },
     ],
     view_more: "Ver más",
