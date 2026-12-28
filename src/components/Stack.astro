@@ -2,16 +2,20 @@
 import { getLangFromUrl, useTranslations } from "@/i18n/utils"
 
 const t = useTranslations(getLangFromUrl(Astro.url))
-const groups = t("stack.groups") as unknown as { name: string; items: string }[]
+// "core" is what is used most and is shown stronger; "also" has been used in projects
+const groups = t("stack.groups") as unknown as { name: string; core: string; also: string }[]
 ---
 
 <dl class="grid gap-y-2 gap-x-6 text-sm sm:grid-cols-[5.5rem_1fr]">
   {
-    groups.map(({ name, items }) => (
+    groups.map(({ name, core, also }) => (
       <>
         <dt class="font-semibold text-gray-900 dark:text-white">{name}</dt>
-        <dd class="mb-2 text-gray-700 sm:mb-0 dark:text-gray-300">{items}</dd>
+        <dd class="mb-2 text-gray-600 sm:mb-0 dark:text-gray-400">
+          <span class="font-medium text-gray-900 dark:text-white">{core}</span>, {also}
+        </dd>
       </>
     ))
   }
 </dl>
+<p class="mt-4 text-xs text-gray-600 dark:text-gray-400">{t("stack.legend")}</p>

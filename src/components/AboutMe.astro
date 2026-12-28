@@ -7,6 +7,16 @@ interface Props {
 }
 
 const t = useTranslations(getLangFromUrl(Astro.url))
+const life = t("about.life") as unknown as { icon: keyof typeof ICONS; label: string }[]
+
+// Line icons drawn for this section, on a 24 × 24 grid
+const ICONS = {
+  surf: "M3 13c1-5 5-8 10-8-2 2-2.5 4.5-1 7M2 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2",
+  van: "M5.5 17H3V8a1 1 0 0 1 1-1h10l4 4h2a1 1 0 0 1 1 1v5h-2M9.5 17h5M14 7v4h4M7.5 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM16.5 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
+  music: "M9 18V5l11-2v13M6.5 15.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 13.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z",
+  game: "M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.6 1.5L15.5 14h-7l-.9 1.5A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4zM7.5 10.5v3M6 12h3M16 11h.01M18 13h.01",
+  family: "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z",
+}
 ---
 
 <article class="grid items-start gap-8 lg:grid-cols-[1fr_16rem] lg:gap-x-20 lg:gap-y-10">
@@ -27,6 +37,31 @@ const t = useTranslations(getLangFromUrl(Astro.url))
     alt={t("about.photoAlt") as string}
     class="w-40 -order-1 rounded-2xl lg:order-none lg:w-full lg:mt-2 lg:rotate-2"
   />
+  <!-- The personal part: what there is outside work -->
+  <div class="lg:col-span-2">
+    <h3 class="text-sm text-gray-600 dark:text-gray-400">{t("about.outside")}</h3>
+    <ul class="flex flex-wrap mt-4 gap-x-10 gap-y-4">
+      {
+        life.map(({ icon, label }) => (
+          <li class="flex items-center gap-3 text-lg text-gray-900 dark:text-white">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="text-yellow-700 size-7 shrink-0 dark:text-yellow-400"
+            >
+              <path d={ICONS[icon]} />
+            </svg>
+            {label}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
   <!-- The stack runs under both, so nothing is left empty below the photo -->
   <div class="pt-6 border-t border-black/10 lg:col-span-2 dark:border-white/10">
     <Stack />

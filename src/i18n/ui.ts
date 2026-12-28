@@ -42,6 +42,7 @@ export const ui = {
     },
     numbers: [
       { value: "10+", label: "years building products with Ruby on Rails" },
+      { value: "49", label: "tasks delivered with AI agents on a single project, each with its tests and review" },
       { value: "−81%", label: "CI/CD pipeline time: from 45 to 8⁠–⁠9 minutes" },
       { value: "20+", label: "third-party REST APIs integrated into one product" },
     ],
@@ -54,13 +55,21 @@ export const ui = {
       lead: "The framework I created to take work from ticket to merge request with AI agents, always under human control.",
       text: "It guides agents through closed requirements, test-first planning, automated guardrails and independent review. Its nova-factory command uses multiple threads to launch several tasks at once: in each one, an agent plans, another codes, another reviews and another merges into the development branch. Anything uncertain is left to a person, and no agent deploys.",
       facts: [
-        { value: "1 → 3", label: "From one ticket at a time to up to three in parallel" },
+        { value: "1 → N", label: "From one ticket at a time to as many in parallel as you launch" },
       ],
     },
     "contact.title": "Let’s talk",
     "contact.text": "Write to me if you want to talk about AI agents, Rails or how to modernize a platform.",
     "contact.cta": "Send me an email",
     "about.photoAlt": "Adán next to his van",
+    "about.outside": "Outside work",
+    "about.life": [
+      { icon: "surf", label: "Surfing" },
+      { icon: "van", label: "Van life" },
+      { icon: "music", label: "Music" },
+      { icon: "game", label: "Game development" },
+      { icon: "family", label: "Family" },
+    ],
     "about.role": "AI Engineer with 10+ years in Ruby on Rails",
     "about.me":
       "I build products that scale and that another team can maintain. <strong>Ruby on Rails</strong> is my speciality, though I also work with C#/.NET, Python, PHP and React when the project calls for it. Right now I'm deep into <strong>AI agents, MCP servers and RAG</strong>, and doing a <strong>Master's in Artificial Intelligence</strong>.",
@@ -72,10 +81,10 @@ export const ui = {
         I'm doing a <strong>Master's in Artificial Intelligence</strong>: machine learning, agent and sub-agent architectures, skills orchestration and how to run work in parallel.
         </p>
         <p>
-        Rails is what I know best. What I learned there comes with me to any stack: clean architecture, tests and code someone else can maintain. Along the way I've worked with partners such as <strong>Microsoft, Shopify, Coca-Cola and Universal</strong>.
+        Rails is what I know best. What I learned there comes with me to <strong>any stack</strong>: clean architecture, tests and code someone else can maintain.
         </p>
         <p>
-        I love mentoring, and I have experience <strong>mentoring teams</strong>. Outside work it's surfing and van life, music, game development and time with my family.
+        I love mentoring, and I have experience <strong>mentoring teams</strong>.
         </p>`,
     "about.experience": [
       {
@@ -133,12 +142,14 @@ export const ui = {
         description: "",
       },
     ],
+    "stack.legend": "Highlighted: what I use most.",
     "stack.groups": [
-      { name: "AI", items: "Claude Code, agents, MCP, RAG, GPT-4o, Claude, Ollama" },
-      { name: "Backend", items: "Ruby on Rails, Sidekiq, RSpec, Hotwire, C#, .NET, Python, FastAPI, PHP" },
-      { name: "Frontend", items: "React, React Native, Angular, Tailwind CSS" },
-      { name: "Cloud", items: "AWS, Docker, Ansible, Terraform, Kubernetes, GitLab CI, Prometheus, Grafana" },
-      { name: "Data", items: "PostgreSQL, MySQL, MongoDB, Redis, OpenSearch, Elasticsearch" },
+      { name: "Agents", core: "Claude Code, sub-agents and skills, MCP servers", also: "spec-driven development, guardrails, agent-to-agent review" },
+      { name: "LLMs", core: "RAG, embeddings, Anthropic, OpenAI", also: "Qdrant, Ollama, OpenRouter" },
+      { name: "Backend", core: "Ruby on Rails 8, Sidekiq, RSpec", also: "C#, .NET, Python, FastAPI, PHP, TypeScript" },
+      { name: "Frontend", core: "Hotwire, React, Tailwind CSS", also: "React Native, Angular" },
+      { name: "Cloud", core: "AWS (Lambda, S3, SQS), Docker, GitLab CI", also: "Ansible, GitHub Actions, Terraform, Kubernetes, Prometheus, Grafana" },
+      { name: "Data", core: "PostgreSQL, MySQL, Redis", also: "MongoDB, DynamoDB, OpenSearch, Elasticsearch" },
     ],
     "exp.title": "My Experience as a Software Engineer",
     "built.title": "Look at what I've built",
@@ -333,6 +344,7 @@ export const ui = {
     },
     numbers: [
       { value: "10+", label: "años creando productos con Ruby on Rails" },
+      { value: "49", label: "tareas entregadas con agentes de IA en un solo proyecto, cada una con sus tests y su revisión" },
       { value: "−81 %", label: "de tiempo en un pipeline de CI/CD: de 45 a 8⁠–⁠9 minutos" },
       { value: "20+", label: "APIs REST de terceros integradas en un mismo producto" },
     ],
@@ -345,13 +357,21 @@ export const ui = {
       lead: "El framework que creé para llevar el trabajo del ticket a la merge request con agentes de IA, siempre bajo control humano.",
       text: "Guía a los agentes con requisitos cerrados, un plan con tests primero, guardrails automáticos y revisión independiente. Su comando nova-factory usa múltiples hilos para lanzar varias tareas a la vez: en cada una, un agente planifica, otro programa, otro revisa y otro fusiona en la rama de desarrollo. Todo lo dudoso queda para una persona, y ningún agente despliega.",
       facts: [
-        { value: "1 → 3", label: "De un ticket a la vez a llevar hasta tres en paralelo" },
+        { value: "1 → N", label: "De un ticket a la vez a tantos en paralelo como lances" },
       ],
     },
     "contact.title": "Hablemos",
     "contact.text": "Escríbeme si quieres hablar de agentes de IA, de Rails o de cómo modernizar una plataforma.",
     "contact.cta": "Escríbeme un email",
     "about.photoAlt": "Adán junto a su furgoneta",
+    "about.outside": "Fuera del trabajo",
+    "about.life": [
+      { icon: "surf", label: "Surf" },
+      { icon: "van", label: "Vida en furgoneta" },
+      { icon: "music", label: "Música" },
+      { icon: "game", label: "Desarrollo de videojuegos" },
+      { icon: "family", label: "Familia" },
+    ],
     "about.role": "AI Engineer con más de 10 años en Ruby on Rails",
     "about.me":
       "Hago productos que escalan y que otro equipo puede mantener. <strong>Ruby on Rails</strong> es mi especialidad, aunque también trabajo con C#/.NET, Python, PHP y React cuando el proyecto lo pide. Ahora estoy metido de lleno en <strong>agentes de IA, servidores MCP y RAG</strong>, y haciendo un <strong>Máster en Inteligencia Artificial</strong>.",
@@ -365,10 +385,10 @@ export const ui = {
         Estoy haciendo un <strong>Máster en Inteligencia Artificial</strong>: machine learning, arquitecturas de agentes y sub-agentes, orquestación de skills y cómo paralelizar el trabajo.
         </p>
         <p>
-        Rails es lo que mejor conozco. Lo que aprendí ahí me lo llevo a cualquier stack: arquitectura limpia, tests y código que otra persona pueda mantener. Por el camino he trabajado con partners como <strong>Microsoft, Shopify, Coca-Cola y Universal</strong>.
+        Rails es lo que mejor conozco. Lo que aprendí ahí me lo llevo a <strong>cualquier stack</strong>: arquitectura limpia, tests y código que otra persona pueda mantener.
         </p>
         <p>
-        Me encanta hacer de mentor y tengo experiencia <strong>mentorizando equipos</strong>. Fuera del trabajo: surf y furgoneta, música, desarrollo de videojuegos y tiempo con mi familia.
+        Me encanta hacer de mentor y tengo experiencia <strong>mentorizando equipos</strong>.
         </p>`,
     "about.experience": [
       {
@@ -424,12 +444,14 @@ export const ui = {
         description: "",
       },
     ],
+    "stack.legend": "En destacado, lo que más uso.",
     "stack.groups": [
-      { name: "IA", items: "Claude Code, agentes, MCP, RAG, GPT-4o, Claude, Ollama" },
-      { name: "Backend", items: "Ruby on Rails, Sidekiq, RSpec, Hotwire, C#, .NET, Python, FastAPI, PHP" },
-      { name: "Frontend", items: "React, React Native, Angular, Tailwind CSS" },
-      { name: "Cloud", items: "AWS, Docker, Ansible, Terraform, Kubernetes, GitLab CI, Prometheus, Grafana" },
-      { name: "Datos", items: "PostgreSQL, MySQL, MongoDB, Redis, OpenSearch, Elasticsearch" },
+      { name: "Agentes", core: "Claude Code, sub-agentes y skills, servidores MCP", also: "desarrollo guiado por especificación, guardrails, revisión entre agentes" },
+      { name: "LLMs", core: "RAG, embeddings, Anthropic, OpenAI", also: "Qdrant, Ollama, OpenRouter" },
+      { name: "Backend", core: "Ruby on Rails 8, Sidekiq, RSpec", also: "C#, .NET, Python, FastAPI, PHP, TypeScript" },
+      { name: "Frontend", core: "Hotwire, React, Tailwind CSS", also: "React Native, Angular" },
+      { name: "Cloud", core: "AWS (Lambda, S3, SQS), Docker, GitLab CI", also: "Ansible, GitHub Actions, Terraform, Kubernetes, Prometheus, Grafana" },
+      { name: "Datos", core: "PostgreSQL, MySQL, Redis", also: "MongoDB, DynamoDB, OpenSearch, Elasticsearch" },
     ],
     "exp.title": "Mi Experiencia como Ingeniero de Software",
     "built.title": "Mira lo que he construido",
