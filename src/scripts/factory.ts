@@ -21,16 +21,17 @@ import {
 } from "three"
 
 /**
- * A small simulation of nova-factory: every lane is a thread that takes a task through
- * plan, code and review; all lanes merge into one branch. Doubtful tasks go to a person.
+ * A small simulation of nova-factory: tickets come in at one place and are dealt out to the
+ * lanes. Every lane is a thread that takes a ticket through plan, code and review; all lanes
+ * end in a merge request into one branch. Doubtful tasks go to a person.
  */
 
-export type LogEvent = "thread" | "planned" | "coded" | "approved" | "doubt" | "person" | "merged"
+export type LogEvent = "thread" | "ticket" | "planned" | "coded" | "approved" | "doubt" | "person" | "merged"
 
 interface Options {
   canvas: HTMLCanvasElement
-  /** Elements placed over the scene: plan, code, review, merge, person */
-  labels: Record<"plan" | "code" | "review" | "merge" | "person", HTMLElement>
+  /** Elements placed over the scene: where tickets come in, the three steps, the merge request, the person */
+  labels: Record<"ticket" | "plan" | "code" | "review" | "merge" | "person", HTMLElement>
   /** Creates the tag that follows a task the visitor named */
   createTag: (name: string) => HTMLElement
   onLog: (event: LogEvent, task: number, name?: string) => void
@@ -42,26 +43,40 @@ type Step = Generator<void, void, number>
 
 const LANES = [-0.8, 0.8, -2.4, 2.4]
 const START_LANES = 2
-const START_X = -6.6
+// One way in for every ticket, mirrored by the one way out
+const IN_START = -9.3
+const IN_X = -8.8
+const SOURCE_X = -8
+const FAN_FROM = -7.7
+const FAN_TO = -5.5
 const STATIONS = [-4.2, -1.4, 1.4]
 const WAIT_X = 2.6
 const MERGE_X = 5.4
-const END_X = 8
+const END_X = 7.4
 const DESK = new Vector3(0.6, 0.35, 5)
 const BELT_Y = 0.35
 const TICKET_Y = BELT_Y + 0.07
 
 const ease = (t: number) => t * t * (3 - 2 * t)
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t
-/** Lanes run straight and then converge on the shared branch, like a git graph */
-const laneZ = (z: number, x: number) =>
-  lerp(z, 0, ease(Math.min(Math.max((x - WAIT_X) / (MERGE_X - 0.6 - WAIT_X), 0), 1)))
+const part = (x: number, from: number, to: number) => ease(Math.min(Math.max((x - from) / (to - from), 0), 1))
+/** Lanes fan out from the source, run straight and then converge on the shared branch, like a git graph */
+const laneZ = (z: number, x: number) => z * part(x, FAN_FROM, FAN_TO) * (1 - part(x, WAIT_X, MERGE_X - 0.6))
 
 function* tween(duration: number, update: (t: number) => void): Step {
   let elapsed = 0
   while (elapsed < duration) {
     elapsed += yield
     update(Math.min(elapsed / duration, 1))
+  }
+}
+
+/** Runs a step and checks something after each of its frames */
+function* watch(step: Step, check: () => void): Step {
+  let result = step.next()
+  while (!result.done) {
+    check()
+    result = step.next(yield)
   }
 }
 
@@ -147,7 +162,7 @@ export function mountFactory({ canvas, labels, createTag, onLog, onDone }: Optio
   // Lanes: a belt and three machines each
   const lanes = LANES.map((z) => {
     const group = new Group()
-    const belt = beltGeometry(z, START_X - 0.7, MERGE_X)
+    const belt = beltGeometry(z, FAN_FROM - 0.1, MERGE_X)
     beltGeometries.push(belt)
     add(group, belt, material.belt)
     const heads = STATIONS.map((x) => {
@@ -170,6 +185,13 @@ export function mountFactory({ canvas, labels, createTag, onLog, onDone }: Optio
     return { z, group, heads, scan, open: false, busy: [false, false, false], nextSpawn: 0 }
   })
   type Lane = (typeof lanes)[number]
+
+  // The source: one belt and one gate that every ticket comes through
+  const inlet = beltGeometry(0, IN_START, FAN_FROM + 0.1)
+  beltGeometries.push(inlet)
+  add(scene, inlet, material.belt)
+  const gate = add(scene, geometry.ring, material.frame, SOURCE_X, 0.75, 0)
+  gate.rotation.y = Math.PI / 2
 
   // Shared branch
   const trunk = beltGeometry(0, MERGE_X - 0.1, END_X + 0.4)
@@ -196,6 +218,7 @@ export function mountFactory({ canvas, labels, createTag, onLog, onDone }: Optio
   let doubts = 0
   let deskBusy = false
   let mergeBusy = false
+  let sourceBusy = false
   let clock = 0
   const queue: (string | undefined)[] = []
   const tags = new Map<HTMLElement, Group>()
@@ -207,11 +230,15 @@ export function mountFactory({ canvas, labels, createTag, onLog, onDone }: Optio
   }
 
   function* life(lane: Lane, task: number, name?: string): Step {
+    // One ticket at a time lands on the source
+    while (sourceBusy) yield
+    sourceBusy = true
+
     const ticket = new Group()
     scene.add(ticket)
     const paper = add(ticket, geometry.paper, material.paper)
     const pos = ticket.position
-    pos.set(START_X, 3, lane.z)
+    pos.set(IN_X, 3, 0)
     const tag = name ? createTag(name) : undefined
     if (tag) tags.set(tag, ticket)
 
@@ -230,17 +257,23 @@ export function mountFactory({ canvas, labels, createTag, onLog, onDone }: Optio
       })
     }
 
-    yield* tween(0.6, (t) => (pos.y = lerp(3, TICKET_Y, t * t)))
+    yield* tween(0.45, (t) => (pos.y = lerp(3, TICKET_Y, t * t)))
+    onLog("ticket", task, name)
+
+    // Through the gate and out to its lane; the source is free as soon as the ticket is clear of it
+    yield* watch(moveTo(STATIONS[0]), () => {
+      if (pos.x > SOURCE_X) sourceBusy = false
+    })
+    sourceBusy = false
 
     // Plan: write the list
-    yield* moveTo(STATIONS[0])
     const lines = [-0.2, 0, 0.2].map((z) => {
       const line = add(ticket, geometry.line, material.work, 0, 0.065, z)
       line.scale.x = 0.001
       return line
     })
     yield* tween(1.6, (t) => {
-      const i = Math.min(Math.floor(t * 3), 2)
+      const i = Math.min(Math.max(Math.floor(t * 3), 0), 2)
       lines.forEach((line, n) => {
         line.scale.x = Math.min(Math.max(t * 3 - n, 0.001), 1)
         line.position.x = -0.31 * (1 - line.scale.x)
@@ -354,7 +387,7 @@ export function mountFactory({ canvas, labels, createTag, onLog, onDone }: Optio
   }
 
   // Camera: fixed isometric view that always fits the whole scene
-  const corners = [START_X - 0.9, END_X + 0.6].flatMap((x) =>
+  const corners = [IN_START - 0.2, END_X + 0.6].flatMap((x) =>
     [-3.1, 3.1].flatMap((z) => [0, 2.1].map((y) => new Vector3(x, y, z)))
   )
   // Room for the desk and the label under it
@@ -402,6 +435,7 @@ export function mountFactory({ canvas, labels, createTag, onLog, onDone }: Optio
     turn += (turnTarget - turn) * 0.06
     aim()
     const back = Math.min(...lanes.filter((lane) => lane.open).map((lane) => lane.z))
+    place(labels.ticket, SOURCE_X, 2.05, 0)
     place(labels.plan, STATIONS[0], 1.9, back)
     place(labels.code, STATIONS[1], 1.9, back)
     place(labels.review, STATIONS[2], 1.9, back)
@@ -429,7 +463,8 @@ export function mountFactory({ canvas, labels, createTag, onLog, onDone }: Optio
   let last = 0
   const loop = (now: number) => {
     frame = requestAnimationFrame(loop)
-    advance(Math.min((now - last) / 1000, 0.05))
+    // The first frame after a pause can carry a time just before the one noted on resuming
+    advance(Math.min(Math.max((now - last) / 1000, 0), 0.05))
     last = now
     render()
   }
