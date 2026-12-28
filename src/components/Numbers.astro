@@ -1,0 +1,52 @@
+---
+import { getLangFromUrl, useTranslations } from "@/i18n/utils"
+
+const t = useTranslations(getLangFromUrl(Astro.url))
+const numbers = (t("numbers") as unknown as { value: string; label: string }[]).map(({ value, label }) => {
+  // "−81 %" is a sign, a number that counts up, and a unit
+  const [, before = "", digits = "", after = ""] = value.match(/^(\D*)(\d+)(.*)$/) ?? []
+  return { value, label, before, digits, after }
+})
+---
+
+<dl data-seen class="grid grid-cols-2 py-10 gap-x-6 gap-y-10 border-y border-black/10 sm:gap-x-8 lg:grid-cols-4 md:py-12 dark:border-white/10">
+  {
+    numbers.map(({ value, label, before, digits, after }, i) => (
+      <div class="flex flex-col-reverse justify-end">
+        <dt class="mt-3 text-gray-700 max-w-[24ch] text-pretty dark:text-gray-300">{label}</dt>
+        <dd class="text-5xl font-bold leading-none tracking-tighter text-yellow-700 md:text-6xl dark:text-yellow-400">
+          {digits ? (
+            <>
+              {before}<span class="count" style={`--to: ${digits}; transition-delay: ${i * 150}ms`}><span class="sr-only">{digits}</span></span>{after}
+            </>
+          ) : value}
+        </dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  @property --num {
+    syntax: "<integer>";
+    inherits: false;
+    initial-value: 0;
+  }
+
+  /* The digits are drawn from a counter, so CSS alone can count from 0 to the figure */
+  .count {
+    --num: var(--to);
+    counter-reset: num var(--num);
+    transition: --num 1.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .count::before {
+    content: counter(num);
+    /* Screen readers get the real number from the hidden text instead */
+    content: counter(num) / "";
+  }
+
+  :global(html.motion) dl:not(.seen) .count {
+    --num: 0;
+  }
+</style>

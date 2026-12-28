@@ -13,6 +13,9 @@ import React from "./icons/React.astro";
 import SQS from "./icons/SQS.astro";
 import Python from "./icons/Python.astro";
 import Expo from "./icons/Expo.astro";
+import PHP from "./icons/PHP.astro";
+import DotNet from "./icons/DotNet.astro";
+import AWS from "./icons/AWS.astro";
 import { getLangFromUrl, useTranslations } from "@/i18n/utils"
 
 type tLang = (str: any) => any;
@@ -22,8 +25,7 @@ const t:tLang = useTranslations(lang);
 
 type TagType = {
   name: string;
-  class: string;
-  icon: (_props: Record<string, any>) => any;
+  icon?: (_props: Record<string, any>) => any;
 };
 
 type TagsType = {
@@ -31,120 +33,281 @@ type TagsType = {
 };
 
 const TAGS: TagsType = {
+  rag: { name: "RAG" },
+  mcp: { name: "MCP" },
+  llm: { name: "LLMs" },
+  novaspec: { name: "nova-spec" },
+  agents: { name: t("projects.agents") },
+  ddd: { name: "DDD" },
+  ansible: { name: "Ansible" },
+  php: {
+    name: "PHP",
+    icon: PHP
+  },
+  dotnet: {
+    name: "C#/.NET",
+    icon: DotNet
+  },
+  aws: {
+    name: "AWS",
+    icon: AWS
+  },
   nextjs: {
     name: "Next.js",
-    class: "bg-black text-white",
     icon: NextJS
   },
   tailwindcss: {
     name: "Tailwind CSS",
-    class: "bg-white text-black",
     icon: Tailwind
   },
   rspec: {
     name: "RSpec",
-    class: "bg-white text-black",
     icon: Rspec
   },
   ruby: {
     name: "Ruby",
-    class: "bg-white text-black",
     icon: Ruby
   },
   gitlab: {
     name: "GitLab",
-    class: "bg-white text-black",
     icon: Gitlab
   },
   rails: {
     name: "Rails",
-    class: "bg-white text-black",
     icon: Rails
   },
   docker: {
     name: "Docker",
-    class: "bg-white text-black",
     icon: Docker
   },
   react: {
     name: "React",
-    class: "bg-white text-black",
     icon: React
   },
   sqs: {
     name: "SQS",
-    class: "bg-white text-black",
     icon: SQS,
   },
   python: {
     name: "Python",
-    class: "bg-white text-black",
     icon: Python
   },
   expo: {
     name: "Expo",
-    class: "bg-white text-black",
     icon: Expo
   }
 };
 
+type Topic = "ai" | "rails" | "cloud" | "other";
+
 interface ProjectType {
-  image: string;
-  imageAlt: string;
+  name: string;
   title: string;
+  company?: string;
   description: string;
+  before: string;
+  after: string;
+  ratio?: number;
   tags: string[];
+  topics: Topic[];
+  /** Small or older work: listed in one line instead of a card */
+  minor?: boolean;
   link?: string;
   github?: string;
 }
-const PROJECTS:ProjectType[] = t('projects');
+
+// Own and freelance work first: it is the most recent
+const ALL: ProjectType[] = [...t("own"), ...t("projects")];
+const CARDS = ALL.filter((project) => !project.minor);
+const MORE = ALL.filter((project) => project.minor);
+
+const labels: Record<"all" | Topic, string> = t("projects.filters");
+const FILTERS = (Object.keys(labels) as ("all" | Topic)[]).map((key) => ({
+  key,
+  label: labels[key],
+  count: key === "all" ? ALL.length : ALL.filter((project) => project.topics.includes(key)).length,
+}));
+
+// The first card takes the full row; so does the last when it would be left alone
+const isWide = (i: number, total: number) => i === 0 || (total % 2 === 0 && i === total - 1);
+const chip =
+  "inline-flex items-center gap-2 px-4 py-2 text-sm font-medium transition rounded-full ring-1 ring-black/15 text-gray-800 hover:ring-black/40 dark:text-gray-100 dark:ring-white/20 dark:hover:ring-white/50 aria-pressed:bg-yellow-400 aria-pressed:text-black aria-pressed:ring-yellow-400 dark:aria-pressed:text-black dark:aria-pressed:ring-yellow-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-500";
 ---
 
-<div class="flex flex-col gap-y-16">
-  {
-    PROJECTS.map(({ title, description, tags, link, github }) => (
-  <article class="flex flex-col space-x-0 space-y-8 group md:flex-row md:space-x-8 md:space-y-0">
-  <div class="w-full">
-    <h3 class="text-2xl font-bold text-gray-800 dark:text-gray-100">
-      {title}
-    </h3>
-    <div class="flex flex-wrap mt-2">
-      <ul class="flex flex-wrap mb-2 gap-x-2">
-        {tags.map((item) => {
-          const tag:TagType = TAGS[item];
-          if(tag) {
-            return (
-              <li>
-                <span
-                  class={`flex gap-x-2 mt-2 rounded-full text-xs ${tag.class} py-1 px-2 `}
-                >
-                  <tag.icon class="size-4" />{tag.name}
-                </span>
-              </li>
-            )
-          }
-        })}
-      </ul>
-
-      <div class="mt-2 text-gray-700 dark:text-gray-400">{description}</div>
-      <footer class="flex items-end justify-start mt-4 gap-x-4">
-          {github && (
-            <LinkButton href={github}>
-              <GitHub class="size-6" />
-              {t("projects.code")}
-              
-            </LinkButton>
-          )}
-          {link && (
-            <LinkButton href={link}>
-              <Link class="size-4" />
-              {t("projects.preview")}
-            </LinkButton>
-          )}
-        </footer>
-    </div>
+<div data-projects data-count={t("projects.count")}>
+  <div role="group" aria-label={t("projects.filterLabel")} class="flex flex-wrap gap-2">
+    {
+      FILTERS.map(({ key, label, count }) => (
+        <button type="button" data-filter={key} aria-pressed={key === "all" ? "true" : "false"} class={chip}>
+          {label}
+          <span class="text-xs tabular-nums opacity-60">{count}</span>
+        </button>
+      ))
+    }
   </div>
-</article>
-    ))
-  }
+  <p data-status role="status" class="sr-only"></p>
+
+  <div class="grid gap-6 mt-8 md:grid-cols-2">
+    {
+      CARDS.map(({ name, title, company, description, before, after, ratio, tags, topics, link, github }, i) => (
+        <article
+          data-topics={topics.join(" ")}
+          data-wide={isWide(i, CARDS.length) ? "" : undefined}
+          style={`view-transition-name: project-${i}`}
+          class="project group p-7 md:p-9 rounded-3xl bg-white ring-1 ring-black/10 dark:bg-white/5 dark:ring-white/10 md:data-[wide]:col-span-2 md:data-[wide]:grid md:data-[wide]:grid-cols-2 md:data-[wide]:gap-12"
+        >
+          <div>
+            {company && <p class="mb-2 text-sm text-gray-600 dark:text-gray-400">{company}</p>}
+            <h3 class="text-3xl font-bold tracking-tight text-gray-800 dark:text-white">{name}</h3>
+            <dl class="mt-6 text-balance">
+              <dt class="text-sm text-gray-600 dark:text-gray-400">{t("projects.before")}</dt>
+              <dd class="text-lg leading-snug text-gray-600 dark:text-gray-400">
+                {before}
+                {ratio && <span aria-hidden="true" class="block h-2 mt-2 bg-gray-400 dark:bg-gray-600" />}
+              </dd>
+              <dt class="mt-4 text-sm text-gray-600 dark:text-gray-400">{t("projects.after")}</dt>
+              <dd
+                data-seen={ratio ? "" : undefined}
+                class="text-2xl font-bold leading-tight text-yellow-700 dark:text-yellow-400"
+              >
+                {after}
+                {ratio && (
+                  <span
+                    aria-hidden="true"
+                    class="block h-2 mt-2 bg-yellow-500 shrink-bar dark:bg-yellow-400"
+                    style={`--to: ${ratio * 100}%`}
+                  />
+                )}
+              </dd>
+            </dl>
+          </div>
+
+          <div class="mt-6 md:group-data-[wide]:mt-0">
+            <p class="text-lg font-semibold leading-snug text-gray-800 text-balance dark:text-gray-100">{title}</p>
+            <p class="mt-3 text-gray-700 text-pretty dark:text-gray-300">{description}</p>
+            <ul class="flex flex-wrap gap-2 mt-5">
+              {tags.filter((item) => TAGS[item]).map((item) => {
+                const tag: TagType = TAGS[item];
+                return (
+                  <li class="flex items-center px-2 py-1 text-xs text-black bg-white rounded-full gap-x-2 ring-1 ring-black/10">
+                    {tag.icon && <span aria-hidden="true"><tag.icon class="size-4" /></span>}
+                    {tag.name}
+                  </li>
+                )
+              })}
+            </ul>
+            {(github || link) && (
+              <div class="flex flex-wrap gap-4 mt-6">
+                {github && (
+                  <LinkButton href={github}>
+                    <GitHub class="size-6" />
+                    {t("projects.code")}
+                  </LinkButton>
+                )}
+                {link && (
+                  <LinkButton href={link}>
+                    <Link class="size-4" />
+                    {t("projects.preview")}
+                  </LinkButton>
+                )}
+              </div>
+            )}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <div data-more class="mt-14">
+    <h3 class="text-2xl font-bold tracking-tight md:text-3xl">{t("projects.more")}</h3>
+    <ul class="mt-6 border-t border-black/10 dark:border-white/10">
+      {
+        MORE.map(({ name, company, before, after, topics }) => (
+          <li
+            data-topics={topics.join(" ")}
+            class="grid gap-x-8 gap-y-1 py-4 border-b border-black/10 md:grid-cols-[15rem_1fr_auto] md:items-baseline dark:border-white/10"
+          >
+            <span class="text-lg font-semibold text-gray-900 dark:text-white">{name}</span>
+            <span class="text-gray-700 dark:text-gray-300">
+              <span class="text-gray-600 dark:text-gray-400">{before}</span>
+              <span aria-hidden="true" class="mx-1">→</span>
+              <span class="font-semibold text-yellow-700 dark:text-yellow-400">{after}</span>
+            </span>
+            {company && <span class="text-sm text-gray-600 dark:text-gray-400">{company}</span>}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </div>
+
+<script>
+  function setup() {
+    const root = document.querySelector<HTMLElement>("[data-projects]")
+    if (!root || root.dataset.ready) return
+    root.dataset.ready = "true"
+
+    const chips = [...root.querySelectorAll<HTMLButtonElement>("[data-filter]")]
+    const items = [...root.querySelectorAll<HTMLElement>("[data-topics]")]
+    const cards = items.filter((item) => item.matches("article"))
+    const more = root.querySelector<HTMLElement>("[data-more]")!
+    const status = root.querySelector<HTMLElement>("[data-status]")!
+    const still = matchMedia("(prefers-reduced-motion: reduce)")
+
+    const apply = (filter: string) => {
+      chips.forEach((chip) => chip.setAttribute("aria-pressed", String(chip.dataset.filter === filter)))
+      items.forEach((item) => {
+        item.hidden = filter !== "all" && !item.dataset.topics!.split(" ").includes(filter)
+      })
+
+      // Same rule as the server: first card full width, and the last if it would be alone
+      const shown = cards.filter((card) => !card.hidden)
+      shown.forEach((card, i) => {
+        card.toggleAttribute("data-wide", i === 0 || (shown.length % 2 === 0 && i === shown.length - 1))
+      })
+
+      more.hidden = !items.some((item) => !item.hidden && !item.matches("article"))
+      const count = items.filter((item) => !item.hidden).length
+      status.textContent = root.dataset.count!.replace("{n}", String(count))
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const run = () => apply(chip.dataset.filter!)
+        // The cards slide to their new place where the browser supports it
+        const animated = document as Document & { startViewTransition?: (update: () => void) => unknown }
+        if (animated.startViewTransition && !still.matches) animated.startViewTransition(run)
+        else run()
+      })
+    })
+  }
+
+  setup()
+  document.addEventListener("astro:page-load", setup)
+</script>
+
+<style is:global>
+  /* The grid classes of a card would otherwise win over the hidden attribute */
+  [data-projects] [hidden] {
+    display: none !important;
+  }
+
+  .project {
+    view-transition-class: project;
+  }
+
+  /* The "after" bar starts as long as the "before" one and shrinks to its real share */
+  .shrink-bar {
+    width: var(--to);
+    transition: width 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.3s;
+  }
+
+  html.motion [data-seen]:not(.seen) .shrink-bar {
+    width: 100%;
+  }
+
+  ::view-transition-group(.project) {
+    animation-duration: 0.4s;
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+</style>

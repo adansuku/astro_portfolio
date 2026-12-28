@@ -1,26 +1,69 @@
 ---
-import { getLangFromUrl, useTranslations } from "../i18n/utils";
+import Stack from "@/components/Stack.astro"
+import { getLangFromUrl, useTranslations } from "../i18n/utils"
 
-const lang = getLangFromUrl(Astro.url);
-const t = useTranslations(lang);
-const personalImageAlt = "Adán González - Desarrollador Web Full Stack";
+interface Props {
+  heading: string
+}
+
+const t = useTranslations(getLangFromUrl(Astro.url))
+const life = t("about.life") as unknown as { icon: keyof typeof ICONS; label: string }[]
+
+// Line icons drawn for this section, on a 24 × 24 grid
+const ICONS = {
+  surf: "M3 13c1-5 5-8 10-8-2 2-2.5 4.5-1 7M2 18c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2",
+  van: "M5.5 17H3V8a1 1 0 0 1 1-1h10l4 4h2a1 1 0 0 1 1 1v5h-2M9.5 17h5M14 7v4h4M7.5 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM16.5 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
+  music: "M9 18V5l11-2v13M6.5 15.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 13.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z",
+  game: "M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.6 1.5L15.5 14h-7l-.9 1.5A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4zM7.5 10.5v3M6 12h3M16 11h.01M18 13h.01",
+  family: "M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z",
+}
 ---
 
-<article
-  class="flex flex-col items-top justify-center gap-8 text-gray-700 dark:text-gray-300 md:flex-row"
->
-  <div
-    class="[&>p]:mb-4 [&>p>strong]:text-yellow-500 dark:[&>p>strong]:text-yellow-100 [&>p>strong]:font-normal [&>p>strong]:font-mono text-pretty order-2 md:order-1"
-  >
-    <span set:html={t("about.myself")} />
+<article class="grid items-start gap-8 lg:grid-cols-[1fr_16rem] lg:gap-x-20 lg:gap-y-10">
+  <div>
+    <h2 class={Astro.props.heading}>{t("about.title")}</h2>
+    <div
+      class="mt-8 space-y-4 text-lg text-gray-700 max-w-[68ch] text-pretty dark:text-gray-300 [&_strong]:font-semibold [&_strong]:text-gray-900 dark:[&_strong]:text-white"
+      set:html={t("about.myself")}
+    />
   </div>
-
+  <!-- A small, personal photo: first on a phone, to the side on a wide screen -->
   <img
-    width="200"
-    height="200"
-    src="/about.jpg"
-    alt={personalImageAlt}
-    class="order-1 object-cover w-64 h-full p-1 md:order-2 rotate-3 lg:p-2 lg:w-64 aspect-square rounded-2xl bg-black/20 dark:bg-yellow-500/5 ring-1 ring-black/70 dark:ring-white/20"
-    style="object-position: 50% 50%"
+    src="/about.webp"
+    width="768"
+    height="826"
+    loading="lazy"
+    decoding="async"
+    alt={t("about.photoAlt") as string}
+    class="w-40 -order-1 rounded-2xl lg:order-none lg:w-full lg:mt-2 lg:rotate-2"
   />
+  <!-- The personal part: what there is outside work -->
+  <div class="lg:col-span-2">
+    <h3 class="text-sm text-gray-600 dark:text-gray-400">{t("about.outside")}</h3>
+    <ul class="flex flex-wrap mt-4 gap-x-10 gap-y-4">
+      {
+        life.map(({ icon, label }) => (
+          <li class="flex items-center gap-3 text-lg text-gray-900 dark:text-white">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="text-yellow-700 size-7 shrink-0 dark:text-yellow-400"
+            >
+              <path d={ICONS[icon]} />
+            </svg>
+            {label}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <!-- The stack runs under both, so nothing is left empty below the photo -->
+  <div class="pt-6 border-t border-black/10 lg:col-span-2 dark:border-white/10">
+    <Stack />
+  </div>
 </article>

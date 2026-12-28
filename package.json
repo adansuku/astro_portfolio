@@ -7,7 +7,8 @@
     "start": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "cv": "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless=new --no-pdf-header-footer --allow-file-access-from-files --print-to-pdf=public/CV_Adan.pdf cv/CV_Adan.html && \"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless=new --no-pdf-header-footer --allow-file-access-from-files --print-to-pdf=public/CV_Adan_es.pdf cv/CV_Adan_es.html"
   },
   "dependencies": {
     "@astrojs/check": "0.5.6",
@@ -19,6 +20,10 @@
     "astro": "^4.11.5",
     "astro-robots-txt": "1.0.0",
     "tailwindcss": "3.4.1",
+    "three": "^0.188.0",
     "typescript": "5.3.3"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0"
   }
 }

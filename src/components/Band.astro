@@ -1,0 +1,17 @@
+---
+interface Props {
+  id?: string
+  class?: string
+  // A thin line above the section, with the top spacing below it
+  rule?: boolean
+}
+
+const { id, class: className, rule } = Astro.props
+---
+
+<section id={id} class:list={["px-4 scroll-mt-12", className]}>
+  <!-- One container width for every section of the page -->
+  <div class:list={["w-full mx-auto max-w-7xl", rule && "pt-20 border-t border-black/10 md:pt-28 dark:border-white/10"]}>
+    <slot />
+  </div>
+</section>

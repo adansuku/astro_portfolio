@@ -27,7 +27,7 @@ const navItems = [
   {
     title: t('nav.contact'),
     label: "contacto",
-    url: "mailto:adangrx@gmail.com",
+    url: currentLocale === 'es' ? '/es#contacto' : '/#contacto',
   },
 ]
 
@@ -37,13 +37,17 @@ const navItems = [
   class="fixed top-0 z-10 flex items-center justify-center w-full mx-auto mt-2"
 >
   <nav
-    class="flex px-3 text-sm font-small rounded-full text-gray-600 dark:text-gray-200 justify-center items-center md:text-sm lg:text-sm sm:text-xs xs:text-xs"
+    class="flex items-center justify-center px-2 text-[13px] text-gray-600 rounded-full whitespace-nowrap sm:px-3 sm:text-sm dark:text-gray-200"
   >
   {
     navItems.map((link) => (
       <a
-      class="relative block px-2 py-2 transition hover:text-yellow-500 dark:hover:text-yellow-400"
-      aria-label={link.label}
+      class:list={[
+        "relative block px-1.5 py-2 transition sm:px-2 hover:text-yellow-500 dark:hover:text-yellow-400",
+        // On phones the CV button takes the place of this link; contact closes the page
+        link.label === "contacto" && "max-sm:hidden",
+      ]}
+      data-section={link.label}
       href={link.url}
       >
       {link.title}
@@ -52,6 +56,14 @@ const navItems = [
     }
     <ThemeToggle />
     <LanguagePicker />
+    <a
+      href={t("about.link") as string}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="px-3 py-1 my-1 ml-2 font-semibold text-black transition bg-yellow-400 rounded-full hover:bg-yellow-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-500"
+    >
+      {t("about.cv")}
+    </a>
   </nav>
 </header>
 
@@ -64,7 +76,7 @@ const navItems = [
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           navItems.forEach((item) => {
-            if (item.getAttribute("aria-label") == entry.target.id) {
+            if (item.getAttribute("data-section") == entry.target.id) {
               item.classList.add("text-yellow-500")
             } else {
               item.classList.remove("text-yellow-500")
@@ -75,9 +87,11 @@ const navItems = [
     }
 
     const observer = new IntersectionObserver(callback, {
+      // A line just above the middle of the screen: whichever section crosses it is the current one,
+      // however tall it is
       root: null,
-      rootMargin: "0px",
-      threshold: 0.3,
+      rootMargin: "-40% 0px -55% 0px",
+      threshold: 0,
     })
 
     sections.forEach((section) => {
@@ -99,14 +113,20 @@ const navItems = [
 
 <style>
   nav {
+    --nav-bg: rgb(255 255 255 / 0.85);
     animation: nav-shadown 1s linear both;
     animation-timeline: scroll();
     animation-range: 0 100px;
   }
 
+  :global(.dark) nav {
+    --nav-bg: rgb(31 41 55 / 0.9);
+  }
+
   @keyframes nav-shadown {
     to {
-      @apply shadow-lg ring-1 backdrop-blur dark:bg-gray-800/90 bg-white/50 ring-white/10;
+      @apply shadow-lg ring-1 backdrop-blur ring-white/10;
+      background-color: var(--nav-bg);
     }
   }
 </style>
