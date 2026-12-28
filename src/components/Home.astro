@@ -45,8 +45,9 @@ const play = t("about.surf") as { title: string }
     </Band>
 
     <!-- Something built out of curiosity: a wave that shows what it takes to work with a language model -->
-    <Band id="curiosidad" section>
-      <h2 class:list={[heading, lead]}>{play.title}</h2>
+    <Band id="curiosidad" section joined>
+      <!-- No visible title: the name is kept for the menu and for screen readers -->
+      <h2 class="sr-only">{play.title}</h2>
       <Surf />
     </Band>
 

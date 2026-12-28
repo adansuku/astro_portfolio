@@ -7,8 +7,9 @@ const SWITCHES = ["context", "spec", "review", "parallel"] as const
 const STATES = ["good", "solo", "context", "spec", "review", "wild"] as const
 
 const t = useTranslations(getLangFromUrl(Astro.url))
-const { lead, intro, made, built, switches, states } = t("about.surf") as unknown as {
-  lead: string
+const { saying, twist, intro, made, built, switches, states } = t("about.surf") as unknown as {
+  saying: string
+  twist: string
   intro: string
   made: string
   built: string
@@ -22,17 +23,23 @@ const limb = "stroke-white"
   A wave built out of curiosity. The sea stands for a language model at work, and the four
   switches are what it takes to surf it: context, a specification, review and parallel work.
   Each one changes the sea when it is turned off, and the line under the wave says what is
-  going on. On a phone the wave comes between the text and the switches.
+  going on. A sailors' saying opens it, above the wave. On a phone the order is the saying,
+  the text, the wave and the switches.
 -->
 <div data-surf class="grid items-start gap-x-16 gap-y-10 lg:grid-cols-[5fr_7fr]">
-  <div class="max-w-[62ch]">
-    <p class="text-2xl font-semibold leading-snug text-balance text-gray-100">{lead}</p>
-    <p class="mt-6 text-lg text-pretty text-gray-300">{intro}</p>
+  <!-- The saying everybody knows is quiet, what it means here is bright -->
+  <p class="text-3xl font-bold leading-tight tracking-tight md:text-4xl text-balance lg:col-start-2 lg:row-start-1">
+    <span class="text-gray-400">{saying}</span>
+    <span class="text-white">{twist}</span>
+  </p>
+
+  <div class="max-w-[62ch] lg:col-start-1 lg:row-start-1">
+    <p class="text-xl leading-relaxed text-pretty text-gray-200">{intro}</p>
   </div>
 
-  <div class="min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:self-center">
+  <div class="min-w-0 lg:col-start-2 lg:row-start-2 lg:-mt-20">
     <!-- The sea as a 3D model. Where WebGL is missing, the flat drawing below takes its place. -->
-    <div class="relative h-[280px] sm:h-[380px] lg:h-[520px]">
+    <div class="relative h-[280px] sm:h-[380px] lg:h-[460px]">
   <canvas data-sea3d aria-hidden="true" class="absolute inset-0 hidden size-full"></canvas>
   <div aria-hidden="true" class="absolute inset-0 overflow-hidden pointer-events-none">
     <span
@@ -92,7 +99,7 @@ const limb = "stroke-white"
     <p data-made class="hidden mt-3 text-sm text-gray-400">{made}</p>
   </div>
 
-  <div class="max-w-[62ch]">
+  <div class="max-w-[62ch] lg:col-start-1 lg:row-start-2">
     <ul class="border-t border-white/10">
       {
         SWITCHES.map((key) => (

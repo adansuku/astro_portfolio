@@ -66,8 +66,9 @@ export const ui = {
     "about.outside": "Outside work",
     "about.surf": {
       title: "Curiosity and creativity",
-      lead: "I learn by building. This wave puts together two things I love, surfing and AI.",
-      intro: "An AI model is like the sea: it has power to spare, but on its own that takes you nowhere. This is what I've found it takes to surf it. Switch each one off and watch what happens to the wave.",
+      saying: "A smooth sea never made a skilled sailor.",
+      twist: "AI is no different.",
+      intro: "An AI model is like the sea: it has power to spare, but on its own that takes you nowhere. A fair few wipeouts taught me what it takes to surf it. Switch each one off and watch what happens to the wave.",
       made: "Built with Three.js. There is no 3D model behind it: the wave is worked out on every frame.",
       built: "This is how novaspec works",
       switches: {
@@ -124,13 +125,13 @@ export const ui = {
     ],
     "about.role": "AI Engineer with 10+ years in Ruby on Rails",
     "about.me":
-      "I build products that scale and that another team can maintain. <strong>Ruby on Rails</strong> is my speciality, though I also work with C#/.NET, Python, PHP and React when the project calls for it. Right now I'm deep into <strong>AI agents, MCP servers and RAG</strong>, and doing a <strong>Master's in Artificial Intelligence</strong>.",
+      "I build products that scale and that another team can maintain. <strong>Ruby on Rails</strong> is my speciality, though I also work with C#/.NET, Python, PHP and React when the project calls for it. Right now I'm deep into <strong>AI agents, MCP servers and RAG</strong>, and I have a <strong>Master's in Artificial Intelligence</strong>.",
     "about.hey": "Hey, I'm Adán",
     "about.contact": "Contact me",
     "about.linkedin": "Linkedin",
     "about.myself": `
         <p>
-        I'm doing a <strong>Master's in Artificial Intelligence</strong>: machine learning, agent and sub-agent architectures, skills orchestration and how to run work in parallel.
+        I did a <strong>Master's in Artificial Intelligence</strong>: machine learning, agent and sub-agent architectures, skills orchestration and how to run work in parallel.
         </p>
         <p>
         Rails is what I know best. What I learned there comes with me to <strong>any stack</strong>: clean architecture, tests and code someone else can maintain.
@@ -179,7 +180,7 @@ export const ui = {
     "about.cv": "CV",
     "about.education": [
       {
-        date: "In progress",
+        date: "Completed",
         title: "AI Master – The Big School Academy / Universidad Isabel I",
         description: "",
       },
@@ -419,8 +420,9 @@ export const ui = {
     "about.outside": "Fuera del trabajo",
     "about.surf": {
       title: "Curiosidad y creatividad",
-      lead: "Aprendo construyendo. Esta ola junta dos cosas que me gustan, el surf y la IA.",
-      intro: "Un modelo de IA es como el mar: le sobra fuerza, pero por sí sola no te lleva a ningún sitio. Esto es lo que he descubierto que hace falta para surfearlo. Apaga cada cosa y mira qué le pasa a la ola.",
+      saying: "Ningún mar en calma hizo experto a un marinero.",
+      twist: "Con la IA, tampoco.",
+      intro: "Un modelo de IA es como el mar: le sobra fuerza, pero por sí sola no te lleva a ningún sitio. A base de caídas he descubierto qué hace falta para surfearlo. Apaga cada cosa y mira qué le pasa a la ola.",
       made: "Hecha con Three.js. No hay ningún modelo 3D detrás: la ola se calcula en cada fotograma.",
       built: "Así funciona novaspec",
       switches: {
@@ -477,7 +479,7 @@ export const ui = {
     ],
     "about.role": "AI Engineer con más de 10 años en Ruby on Rails",
     "about.me":
-      "Hago productos que escalan y que otro equipo puede mantener. <strong>Ruby on Rails</strong> es mi especialidad, aunque también trabajo con C#/.NET, Python, PHP y React cuando el proyecto lo pide. Ahora estoy metido de lleno en <strong>agentes de IA, servidores MCP y RAG</strong>, y haciendo un <strong>Máster en Inteligencia Artificial</strong>.",
+      "Hago productos que escalan y que otro equipo puede mantener. <strong>Ruby on Rails</strong> es mi especialidad, aunque también trabajo con C#/.NET, Python, PHP y React cuando el proyecto lo pide. Ahora estoy metido de lleno en <strong>agentes de IA, servidores MCP y RAG</strong>, y tengo un <strong>Máster en Inteligencia Artificial</strong>.",
     "about.hey": "Hey, soy Adán",
     "about.contact": "Contacta conmigo",
     "about.linkedin": "Linkedin",
@@ -485,7 +487,7 @@ export const ui = {
     "about.cv": "CV",
     "about.myself": `
         <p>
-        Estoy haciendo un <strong>Máster en Inteligencia Artificial</strong>: machine learning, arquitecturas de agentes y sub-agentes, orquestación de skills y cómo paralelizar el trabajo.
+        Hice un <strong>Máster en Inteligencia Artificial</strong>: machine learning, arquitecturas de agentes y sub-agentes, orquestación de skills y cómo paralelizar el trabajo.
         </p>
         <p>
         Rails es lo que mejor conozco. Lo que aprendí ahí me lo llevo a <strong>cualquier stack</strong>: arquitectura limpia, tests y código que otra persona pueda mantener.
@@ -532,7 +534,7 @@ export const ui = {
     ],
     "about.education": [
       {
-        date: "En curso",
+        date: "Completado",
         title: "Máster en IA – The Big School Academy / Universidad Isabel I",
         description: "",
       },
