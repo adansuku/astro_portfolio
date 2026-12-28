@@ -5,17 +5,20 @@ interface Props {
   // A section of the page. Every one opens with the same line and has the same space above
   // and below its content, so the distance from one section to the next never changes.
   section?: boolean
+  // A section that carries on from the one before: no line, and only that section's space above
+  joined?: boolean
 }
 
-const { id, class: className, section } = Astro.props
+const { id, class: className, section, joined } = Astro.props
 ---
 
-<section id={id} class:list={["px-4 scroll-mt-12", className]}>
+<section id={id} class:list={["px-4", joined ? "scroll-mt-28" : "scroll-mt-12", className]}>
   <!-- One container width for every section of the page -->
   <div
     class:list={[
       "w-full mx-auto max-w-7xl",
-      section && "py-20 border-t md:py-28 border-white/10",
+      section && !joined && "py-20 border-t md:py-28 border-white/10",
+      section && joined && "pb-20 md:pb-28",
     ]}
   >
     <slot />
