@@ -57,14 +57,20 @@ const stations: [string, string][] = Object.entries(labels)
       <label for="factory-task" class="block mb-1 text-gray-500"># {inputLabel}</label>
       <div class="flex items-center gap-3">
         <span aria-hidden="true" class="text-yellow-400">❯</span>
-        <input
-          id="factory-task"
-          name="task"
-          maxlength="40"
-          autocomplete="off"
-          placeholder={placeholder}
-          class="flex-1 min-w-0 py-1 text-white bg-transparent border-0 placeholder:text-gray-500 focus:outline-none focus:ring-0"
-        />
+        <span class="relative flex flex-1 min-w-0">
+          <input
+            id="factory-task"
+            name="task"
+            maxlength="40"
+            autocomplete="off"
+            placeholder={placeholder}
+            class="w-full min-w-0 py-1 text-white bg-transparent border-0 peer placeholder:text-gray-500 focus:outline-none focus:ring-0"
+          />
+          <span
+            aria-hidden="true"
+            class="absolute left-0 hidden w-[1ch] h-[1.25em] -translate-y-1/2 pointer-events-none top-1/2 bg-white/60 peer-placeholder-shown:block peer-focus:hidden motion-safe:animate-[cursor_1.1s_step-end_infinite]"
+          ></span>
+        </span>
         <button
           type="submit"
           class="px-4 py-1.5 font-sans text-sm font-semibold text-black transition bg-yellow-400 rounded-full whitespace-nowrap hover:bg-yellow-300 active:bg-yellow-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-400"
@@ -237,6 +243,12 @@ const stations: [string, string][] = Object.entries(labels)
 </script>
 
 <style is:global>
+  @keyframes cursor {
+    50% {
+      opacity: 0;
+    }
+  }
+
   @keyframes log-in {
     from {
       opacity: 0;

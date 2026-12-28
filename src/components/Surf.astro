@@ -1,0 +1,378 @@
+---
+import { getLangFromUrl, useTranslations } from "@/i18n/utils"
+
+const KEYS = ["flat", "good", "creative", "wild"] as const
+type Key = (typeof KEYS)[number]
+
+const t = useTranslations(getLangFromUrl(Astro.url))
+const { kicker, label, aria, intro, states } = t("about.surf") as unknown as {
+  kicker: string
+  label: string
+  aria: string
+  intro: string
+  states: Record<Key, { title: string; text: string }>
+}
+// One button per kind of sea
+const presets: { value: number; key: Key }[] = [
+  { value: 0, key: "flat" },
+  { value: 0.7, key: "good" },
+  { value: 1.2, key: "creative" },
+  { value: 2, key: "wild" },
+]
+const start = 0.7
+const limb = "stroke-gray-900 dark:stroke-white"
+const preset =
+  "py-1.5 font-mono text-sm transition rounded-full ring-1 ring-black/15 text-gray-800 hover:ring-black/40 dark:text-gray-100 dark:ring-white/20 dark:hover:ring-white/50 aria-pressed:bg-yellow-400 aria-pressed:text-black aria-pressed:ring-yellow-400 dark:aria-pressed:text-black dark:aria-pressed:ring-yellow-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-500"
+---
+
+<!--
+  The sea is the line that closes this part of the page. Its swell is set with a "temperature",
+  as in a language model: at 0 it is a flat line, and the higher it goes the wilder it gets.
+  The text beside the controls says what each setting does to a model, and to the sea.
+-->
+<div data-surf>
+  <div class="grid items-end gap-x-20 gap-y-8 lg:grid-cols-[1fr_16rem]">
+    <div class="max-w-[62ch]">
+      <h3 class="text-sm text-gray-600 dark:text-gray-400">{kicker}</h3>
+      <p class="mt-2 text-gray-900 text-pretty dark:text-white">{intro}</p>
+      <!-- Every note sits in the same cell, so the block keeps one height whichever is shown -->
+      <div class="grid mt-2">
+        {
+          KEYS.map((key) => (
+            <p
+              data-note={key}
+              class:list={[
+                "col-start-1 row-start-1 text-gray-700 text-pretty dark:text-gray-300",
+                key !== "good" && "invisible",
+              ]}
+            >
+              <strong class="font-semibold text-yellow-700 dark:text-yellow-400">{states[key].title}</strong>
+              {states[key].text}
+            </p>
+          ))
+        }
+      </div>
+    </div>
+
+    <div>
+      <label for="surf-temperature" class="flex justify-between font-mono text-sm text-gray-900 dark:text-white">
+        <span>{label}</span>
+        <output data-value>{start.toFixed(2)}</output>
+      </label>
+      <div role="group" aria-label={aria} class="grid grid-cols-4 gap-2 mt-3">
+        {
+          presets.map(({ value, key }) => (
+            <button
+              type="button"
+              data-preset={value}
+              aria-pressed={value === start ? "true" : "false"}
+              aria-label={`${value.toFixed(1)}: ${states[key].title}`}
+              class={preset}
+            >
+              {value.toFixed(1)}
+            </button>
+          ))
+        }
+      </div>
+      <input
+        id="surf-temperature"
+        type="range"
+        min="0"
+        max="2"
+        step="0.05"
+        value={start}
+        aria-label={aria}
+        class="block w-full h-1 mt-5 rounded-full appearance-none cursor-pointer bg-black/15 dark:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-500 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-yellow-500 dark:[&::-webkit-slider-thumb]:bg-yellow-400 [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:bg-yellow-500 dark:[&::-moz-range-thumb]:bg-yellow-400"
+      />
+    </div>
+  </div>
+
+  <svg data-sea aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round" class="block w-full h-[150px] overflow-visible [clip-path:inset(-120px_0_0_0)]">
+    <defs>
+      <!-- The water fades out towards the bottom, so the sea has no hard edge -->
+      <linearGradient id="surf-depth" gradientUnits="userSpaceOnUse" x1="0" y1="60" x2="0" y2="150">
+        <stop offset="0" stop-color="currentColor" stop-opacity="0.22"></stop>
+        <stop offset="1" stop-color="currentColor" stop-opacity="0"></stop>
+      </linearGradient>
+    </defs>
+    <path data-back stroke-width="1" class="stroke-black/20 dark:stroke-white/20"></path>
+    <path data-fill fill="url(#surf-depth)" class="text-yellow-500 dark:text-yellow-400"></path>
+    <path data-inner stroke-width="1.25" class="stroke-yellow-600/50 dark:stroke-yellow-400/45"></path>
+    <path data-inner stroke-width="1" class="stroke-yellow-600/30 dark:stroke-yellow-400/25"></path>
+    <path data-front stroke-width="2.5" class="stroke-yellow-600 dark:stroke-yellow-400"></path>
+    <g data-spray class="fill-yellow-600 dark:fill-yellow-400">
+      {Array.from({ length: 14 }, () => <circle r="1.4" opacity="0" />)}
+    </g>
+    <path data-board d="M-25 0Q0 7 27-1.5Q0-4-25 0Z" class="fill-yellow-500 stroke-yellow-600 dark:fill-yellow-400 dark:stroke-yellow-400"></path>
+    <g data-rider stroke-width="3.2">
+      <g data-pose="ride" class={limb}>
+        <path d="M-9-2.5L-6-12L-1-19L9-12L10-2.5"></path>
+        <path d="M-1-19L4-33"></path>
+        <path d="M-13-36L-7-31L4-33L14-29L20-33"></path>
+        <circle cx="7" cy="-40" r="4.3" stroke="none" class="fill-gray-900 dark:fill-white"></circle>
+      </g>
+      <g data-pose="sit" class={limb} style="display: none">
+        <path d="M-1-3L6-2L7 8M1-3L8-4L10 6"></path>
+        <path d="M0-3L1-19"></path>
+        <path d="M1-17L6-10L8-4"></path>
+        <circle cx="1.5" cy="-26" r="4.3" stroke="none" class="fill-gray-900 dark:fill-white"></circle>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<script>
+  // Ripples on top of the swell: [length, speed, height, phase]
+  const RIPPLES = [
+    [170, 1.5, 4.5, 1.3],
+    [64, 2.6, 1.6, 4.1],
+  ]
+  // Short, fast chop that only appears above temperature 1
+  const CHOP = [
+    [38, 4.2, 5, 2.2],
+    [23, 6.1, 3, 0.7],
+  ]
+  const SWELL = 300 // length of the big waves, in pixels
+  const HEIGHT = 24 // their height at temperature 1
+  const WATERLINE = 112
+  const DEPTH = 150
+  const TAU = Math.PI * 2
+
+  type Point = { x: number; y: number }
+
+  let cleanup: (() => void) | undefined
+
+  function mount(root: HTMLElement) {
+    const find = <T extends Element>(selector: string) => root.querySelector<T>(selector)!
+    const svg = find<SVGSVGElement>("[data-sea]")
+    const front = find<SVGPathElement>("[data-front]")
+    const back = find<SVGPathElement>("[data-back]")
+    const fill = find<SVGPathElement>("[data-fill]")
+    const inner = [...root.querySelectorAll<SVGPathElement>("[data-inner]")]
+    const board = find<SVGPathElement>("[data-board]")
+    const rider = find<SVGGElement>("[data-rider]")
+    const ride = find<SVGGElement>("[data-pose=ride]")
+    const sit = find<SVGGElement>("[data-pose=sit]")
+    const drops = [...root.querySelectorAll<SVGCircleElement>("[data-spray] circle")].map((circle) => ({
+      circle,
+      x: 0,
+      y: 0,
+      vx: 0,
+      vy: 0,
+      life: 0,
+    }))
+    const input = find<HTMLInputElement>("input")
+    const value = find<HTMLOutputElement>("[data-value]")
+    const notes = [...root.querySelectorAll<HTMLElement>("[data-note]")]
+    const presets = [...root.querySelectorAll<HTMLButtonElement>("[data-preset]")]
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches
+
+    let width = 0
+    // What the controls ask for, and what the sea has got to so far: it swells and calms down gradually
+    let wanted = Number(input.value)
+    let temperature = wanted
+    let time = 0
+    let lean = 0
+    // A wave pushes the rider forward while it carries them
+    let carry = 0
+    let height = 0
+    // After a wipeout the rider flies on their own until they come back
+    let fall: { x: number; y: number; vx: number; vy: number; turn: number; spin: number; back: number } | undefined
+
+    // One point of the water. The sea runs to the left, towards the rider, so they are seen to
+    // move forward over it. The waves are not sines: the crest is narrow, the trough wide, and
+    // the top of each wave is pushed ahead of its base (to the right, the way the rider goes),
+    // more so the bigger the sea, until at the top of the range it hangs over and breaks.
+    const water = (u: number, at: number, scale: number, lift: number): Point => {
+      // Twice the temperature is not twice the wave, or the top of the range would not fit
+      const size = HEIGHT * Math.pow(temperature, 0.7) * scale
+      const crest = (1 + Math.sin((TAU * u) / SWELL + at)) / 2 // 0 in the trough, 1 at the top
+      let up = size * (2 * Math.pow(crest, 1.8) - 0.6)
+      for (const [length, speed, tall, phase] of RIPPLES) {
+        up += temperature * scale * tall * Math.sin((TAU * u) / length + speed * at + phase)
+      }
+      const rough = Math.max(0, temperature - 1) * scale
+      for (const [length, speed, tall, phase] of CHOP) {
+        up += rough * tall * Math.sin((TAU * u) / length + speed * at + phase)
+      }
+      const ahead = (0.9 + 0.7 * temperature) * size * crest * crest
+      return { x: u + ahead, y: WATERLINE + lift - up }
+    }
+
+    const outline = (at: number, scale: number, lift: number) => {
+      const points: Point[] = []
+      for (let u = -120; u <= width + 20; u += 4) points.push(water(u, at, scale, lift))
+      return points
+    }
+    const trace = (points: Point[]) =>
+      points.map(({ x, y }, i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join("")
+
+    // The top of the water at one place across, and how steep it is there
+    const surface = (points: Point[], x: number) => {
+      let top = WATERLINE
+      let slope = 0
+      let found = false
+      for (let i = 1; i < points.length; i++) {
+        const from = points[i - 1]
+        const to = points[i]
+        if ((from.x - x) * (to.x - x) > 0 || from.x === to.x) continue
+        const y = from.y + ((to.y - from.y) * (x - from.x)) / (to.x - from.x)
+        if (!found || y < top) {
+          top = y
+          slope = (to.y - from.y) / (to.x - from.x)
+          found = true
+        }
+      }
+      return { top, slope }
+    }
+
+    function draw(elapsed: number) {
+      const points = outline(time, 1, 0)
+      const line = trace(points)
+      front.setAttribute("d", line)
+      fill.setAttribute("d", `${line}L${width + 20} ${DEPTH}L-120 ${DEPTH}Z`)
+      // Two fainter lines inside the wave, a little behind it and lower, give it a body
+      inner.forEach((path, i) => path.setAttribute("d", trace(outline(time - 0.22 * (i + 1), 0.74 - 0.26 * i, 9 + 9 * i))))
+      back.setAttribute("d", trace(outline(time * 0.7 + 9, 0.5, 6)))
+
+      const home = Math.max(60, Math.min(width * 0.68, width - 110))
+      carry += (Math.max(-8, Math.min(46, height * 0.9)) - carry) * (still ? 1 : Math.min(1, elapsed * 3))
+      const x = home + carry
+      const { top: y, slope } = surface(points, x)
+      height = WATERLINE - y
+      // The board follows the slope of the water under it; easing avoids jitter in the chop
+      const target = Math.max(-38, Math.min(38, (Math.atan(slope) * 180) / Math.PI))
+      lean += (target - lean) * (still ? 1 : Math.min(1, elapsed * 10))
+      const pose = `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${lean.toFixed(1)})`
+      board.setAttribute("transform", pose)
+
+      const flat = temperature < 0.05
+      ride.style.display = flat ? "none" : ""
+      sit.style.display = flat ? "" : "none"
+
+      if (!fall && !still && temperature >= 1.5 && Math.random() < elapsed / 2.2) {
+        fall = { x, y, vx: 30 + Math.random() * 50, vy: -150 - Math.random() * 60, turn: lean, spin: 400, back: 0 }
+      }
+      if (fall) {
+        fall.vy += 420 * elapsed
+        fall.x += fall.vx * elapsed
+        fall.y += fall.vy * elapsed
+        fall.turn += fall.spin * elapsed
+        const under = fall.y > DEPTH + 30
+        if (under) fall.back += elapsed
+        rider.setAttribute("transform", `translate(${fall.x.toFixed(1)} ${fall.y.toFixed(1)}) rotate(${fall.turn.toFixed(0)})`)
+        rider.style.opacity = under ? "0" : "1"
+        // Back on the board once the water has swallowed them for a moment
+        if (fall.back > 1.1) fall = undefined
+      } else {
+        rider.setAttribute("transform", pose)
+        rider.style.opacity = "1"
+      }
+
+      // Spray off the tail of the board, more of it the bigger the sea
+      const radians = (lean * Math.PI) / 180
+      for (const drop of drops) {
+        if (drop.life <= 0 && !flat && !still && Math.random() < elapsed * 9 * temperature) {
+          drop.x = x - 24 * Math.cos(radians)
+          drop.y = y - 24 * Math.sin(radians)
+          drop.vx = -50 - Math.random() * 40 * temperature
+          drop.vy = -25 - Math.random() * 55 * temperature
+          drop.life = 0.55
+        }
+        if (drop.life > 0) {
+          drop.life -= elapsed
+          drop.vy += 260 * elapsed
+          drop.x += drop.vx * elapsed
+          drop.y += drop.vy * elapsed
+          drop.circle.setAttribute("cx", drop.x.toFixed(1))
+          drop.circle.setAttribute("cy", drop.y.toFixed(1))
+        }
+        drop.circle.setAttribute("opacity", Math.max(0, drop.life * 1.6).toFixed(2))
+      }
+    }
+
+    function describe() {
+      value.textContent = wanted.toFixed(2)
+      const key = wanted < 0.05 ? "flat" : wanted <= 1 ? "good" : wanted < 1.5 ? "creative" : "wild"
+      let title = ""
+      for (const note of notes) {
+        const shown = note.dataset.note === key
+        note.classList.toggle("invisible", !shown)
+        if (shown) title = note.querySelector("strong")?.textContent ?? ""
+      }
+      // A screen reader hears the value and what it means when the slider moves
+      input.setAttribute("aria-valuetext", `${wanted.toFixed(2)}, ${title}`)
+      for (const button of presets) {
+        button.setAttribute("aria-pressed", String(Math.abs(Number(button.dataset.preset) - wanted) < 0.001))
+      }
+    }
+
+    let frame = 0
+    let last = 0
+    let onScreen = false
+
+    function set(next: number) {
+      wanted = next
+      input.value = String(next)
+      if (wanted < 1.5) fall = undefined
+      describe()
+      if (still || !onScreen) {
+        temperature = wanted
+        draw(0)
+      }
+    }
+
+    const tick = (now: number) => {
+      const elapsed = Math.min(0.05, (now - last) / 1000)
+      last = now
+      temperature += (wanted - temperature) * Math.min(1, elapsed * 4)
+      if (Math.abs(wanted - temperature) < 0.004) temperature = wanted
+      // A bigger sea also moves faster
+      time += elapsed * (0.75 + 0.4 * temperature)
+      draw(elapsed)
+      frame = requestAnimationFrame(tick)
+    }
+    const sync = () => {
+      cancelAnimationFrame(frame)
+      if (onScreen && !still) {
+        last = performance.now()
+        frame = requestAnimationFrame(tick)
+      } else {
+        draw(0)
+      }
+    }
+
+    input.addEventListener("input", () => set(Number(input.value)))
+    for (const button of presets) {
+      button.addEventListener("click", () => set(Number(button.dataset.preset)))
+    }
+
+    const size = new ResizeObserver(() => {
+      width = svg.clientWidth
+      svg.setAttribute("viewBox", `0 0 ${width} ${DEPTH}`)
+      draw(0)
+    })
+    size.observe(svg)
+    const visible = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting
+      sync()
+    })
+    visible.observe(root)
+    describe()
+
+    cleanup = () => {
+      cancelAnimationFrame(frame)
+      size.disconnect()
+      visible.disconnect()
+    }
+  }
+
+  document.addEventListener("astro:page-load", () => {
+    const root = document.querySelector<HTMLElement>("[data-surf]")
+    if (root) mount(root)
+  })
+  document.addEventListener("astro:before-swap", () => {
+    cleanup?.()
+    cleanup = undefined
+  })
+</script>
